@@ -535,7 +535,7 @@ function teamAI(ti,dt,dead){const T=G.teams[ti],b=G.ball,has=b.owner&&b.owner.te
  T.pl.forEach(p=>{p.noPick-=dt;p.tk-=dt;if(p.stun>0){p.stun-=dt;p.vx*=.9;p.vy*=.9;p.x+=p.vx*dt;p.y+=p.vy*dt;return}
   const uc=isU&&p===G.ctrl;
   if(dead){if(G.rs&&G.rs.tk===p)moveTo(p,G.rs.x,G.rs.y,2,dt);else if(p.gk)gkAI(p,dt,T);else{const[x,y]=wpos(T,clamp(p.hx*.62+bxn*.42,.06,.95),p.hy+(byn-.5)*.25);moveTo(p,x,y,.8,dt)}return}
-  if(p===b.owner){if(p.gk)gkAI(p,dt,T);else if(uc){const[wx,wy]=jw();if(joy.m>.15)moveTo(p,p.x+wx*10,p.y+wy*10,(joy.m>.88?1.1:.9)*Math.min(1,joy.m+.25),dt);else moveTo(p,p.x,p.y,0,dt);if(G.charge>=0)G.charge=Math.min(1,G.charge+dt*(G.chT==='A'?1.25:1.7))}else aiOwner(p,dt);return}
+  if(p===b.owner){if(p.gk)gkAI(p,dt,T);else if(uc){const[wx,wy]=jw();if(joy.m>.15)moveTo(p,p.x+wx*10,p.y+wy*10,(joy.m>.88?1.1:.9)*Math.min(1,joy.m+.25),dt);else moveTo(p,p.x,p.y,0,dt);if(G.charge>=0)G.charge=Math.min(1,G.charge+dt*(G.cty==='A'?1.25:1.7))}else aiOwner(p,dt);return}
   if(p.gk){gkAI(p,dt,T);return}
   if(p.slide>0){p.slide-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(oppHas&&hyp(b.owner.x-p.x,b.owner.y-p.y)<2.1){const o=b.owner;if(R()<.8){o.stun=.6;setOwner(p);p.slide=0;say('tackle',p);AU.clap()}}if(p.slide<=0&&b.owner!==p)p.stun=.35;return}
   if(uc){if(joy.m>.15){const[wx,wy]=jw();moveTo(p,p.x+wx*10,p.y+wy*10,(joy.m>.88?1.15:.95)*Math.min(1,joy.m+.25),dt);tackle(p,.22)}
@@ -581,16 +581,16 @@ $('#pz').onclick=()=>{if(!G||G.ended)return;G.paused=true;showOv(`<h2>הפסקה
 function uDir(p){let[wx,wy]=jw();if(joy.m<.2){wx=p.dx;wy=p.dy}const n=hyp(wx,wy)||1;return[wx/n,wy/n]}
 function passCand(p,wx,wy,cmin,dmax){let best=null,bs=-1e9;G.teams[p.team].pl.forEach(m=>{if(m===p||m.gk)return;const dx=m.x-p.x,dy=m.y-p.y,d=hyp(dx,dy)||1,c=(dx*wx+dy*wy)/d;if(c<cmin||d>dmax||d<3)return;const sc=c*40-d*.35;if(sc>bs){bs=sc;best=m}});return best}
 function live(){return G&&G.state==='play'&&G.user>=0&&G.ctrl}
-function bDown(){if(!live())return;const b=G.ball,p=G.ctrl;if(b.owner===p){G.charge=0;G.chT='B'}else if(!b.owner||b.owner.team!==G.user){let l=[];G.teams[G.user].pl.forEach(m=>{if(!m.gk)l.push([hyp(m.x-b.x,m.y-b.y),m])});l.sort((x,y)=>x[0]-y[0]);G.ctrl=l[0][1]===p?l[1][1]:l[0][1];G.press=true}}
-function bUp(){if(!G)return;G.press=false;if(G.charge<0||G.chT!=='B'||G.user<0)return;const pw=G.charge,p=G.ctrl,b=G.ball;G.charge=-1;if(b.owner!==p)return;const[wx,wy]=uDir(p),m=passCand(p,wx,wy,.72,pw>.3?50:36);
+function bDown(){if(!live())return;const b=G.ball,p=G.ctrl;if(b.owner===p){G.charge=0;G.cty='B'}else if(!b.owner||b.owner.team!==G.user){let l=[];G.teams[G.user].pl.forEach(m=>{if(!m.gk)l.push([hyp(m.x-b.x,m.y-b.y),m])});l.sort((x,y)=>x[0]-y[0]);G.ctrl=l[0][1]===p?l[1][1]:l[0][1];G.press=true}}
+function bUp(){if(!G)return;G.press=false;if(G.charge<0||G.cty!=='B'||G.user<0)return;const pw=G.charge,p=G.ctrl,b=G.ball;G.charge=-1;if(b.owner!==p)return;const[wx,wy]=uDir(p),m=passCand(p,wx,wy,joy.m<.2?.15:.72,pw>.3?50:36);
  if(!m){kickBall(p,wx*(15+pw*12),wy*(15+pw*12),0);return}
  if(pw<.3){pass(p,m);return}
  const lead=6+pw*12,tx=clamp(m.x+wx*lead,1,PW-1),ty=clamp(m.y+wy*lead,1,PH-1),dx=tx-p.x,dy=ty-p.y,d=hyp(dx,dy)||1,sp=clamp(10+d*.72,13,29);p.dx=dx/d;p.dy=dy/d;kickBall(p,dx/d*sp,dy/d*sp,0);b.recv=m;G.ctrl=m;say('through',m)}
-function cDown(){if(!live())return;const b=G.ball,p=G.ctrl;if(b.owner===p){G.charge=0;G.chT='C'}else G.callPress=true}
-function cUp(){if(!G)return;G.callPress=false;if(G.charge<0||G.chT!=='C'||G.user<0)return;const pw=clamp(G.charge,.15,1),p=G.ctrl,b=G.ball;G.charge=-1;if(b.owner!==p)return;const[wx,wy]=uDir(p),dist=16+pw*32,lx=p.x+wx*dist,ly=p.y+wy*dist;let m=null,md=13;G.teams[G.user].pl.forEach(q=>{if(q===p||q.gk)return;const d=hyp(q.x-lx,q.y-ly);if(d<md){md=d;m=q}});
+function cDown(){if(!live())return;const b=G.ball,p=G.ctrl;if(b.owner===p){G.charge=0;G.cty='C'}else G.callPress=true}
+function cUp(){if(!G)return;G.callPress=false;if(G.charge<0||G.cty!=='C'||G.user<0)return;const pw=clamp(G.charge,.15,1),p=G.ctrl,b=G.ball;G.charge=-1;if(b.owner!==p)return;const[wx,wy]=uDir(p),dist=16+pw*32,lx=p.x+wx*dist,ly=p.y+wy*dist;let m=null,md=13;G.teams[G.user].pl.forEach(q=>{if(q===p||q.gk)return;const d=hyp(q.x-lx,q.y-ly);if(d<md){md=d;m=q}});
  const tx=m?m.x+m.vx*.8:lx,ty=m?m.y+m.vy*.8:ly,dx=tx-p.x,dy=ty-p.y,d=hyp(dx,dy)||1,vz=9+pw*4,t=2*vz/19,sp=Math.min(30,d/t*1.12);p.dx=dx/d;p.dy=dy/d;kickBall(p,dx/d*sp,dy/d*sp,vz);if(m){b.recv=m;G.ctrl=m}say('cross',p)}
-function aDown(){if(G&&G.state==='replay'){endReplay();return}if(!live())return;const b=G.ball,p=G.ctrl;if(b.owner===p){G.charge=0;G.chT='A'}else if(p.slide<=0&&p.stun<=0&&(!b.owner||b.owner.team!==G.user)){const[wx,wy]=uDir(p);p.vx=wx*11;p.vy=wy*11;p.dx=wx;p.dy=wy;p.slide=.32}}
-function aUp(){if(!G||G.charge<0||G.chT!=='A'||G.user<0)return;const b=G.ball,p=G.ctrl,pw=clamp(G.charge,.2,1);G.charge=-1;if(b.owner!==p)return;const[wx,wy]=uDir(p),dg=PW-p.x;
+function aDown(){if(G&&G.state==='replay'){endReplay();return}if(!live())return;const b=G.ball,p=G.ctrl;if(b.owner===p){G.charge=0;G.cty='A'}else if(p.slide<=0&&p.stun<=0&&(!b.owner||b.owner.team!==G.user)){const[wx,wy]=uDir(p);p.vx=wx*11;p.vy=wy*11;p.dx=wx;p.dy=wy;p.slide=.32}}
+function aUp(){if(!G||G.charge<0||G.cty!=='A'||G.user<0)return;const b=G.ball,p=G.ctrl,pw=clamp(G.charge,.2,1);G.charge=-1;if(b.owner!==p)return;const[wx,wy]=uDir(p),dg=PW-p.x;
  if(dg>46||wx<.15){kickBall(p,wx*(17+pw*11),wy*(17+pw*11),3+pw*7);return}
  let off=p.y+wy/wx*dg-CY;off=Math.abs(off)<GH+1.5?clamp(off,-(GH-.5),GH-.5):clamp(off,-(GH+4),GH+4);shoot(p,CY+off,pw)}
 /* input */
