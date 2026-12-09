@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>ליגת החלומות – כדורגל ישראלי</title>
 <meta name="claude:search" content="משחק כדורגל לטלפון בסגנון Dream League Soccer עם קבוצות ליגת העל והליגה הלאומית בישראל. משחקים על המגרש במצלמה זוויתית עם ג'ויסטיק וכפתורי A B C, מנהלים הרכב על מגרש עם קלפי שחקנים, קונים בשוק ההעברות, משדרגים אצטדיון, עולים ויורדים ליגה ומשחקים בגביע נבחרות. מסך שוכב, פאנלים ירוקים על רקע אצטדיון לילי. football soccer game Israeli league career.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#081422">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
 <style>
@@ -666,6 +670,7 @@ function draw(dt){const b=G.ball,c=G.cam,port=G.port;ctx.setTransform(DPR,0,0,DP
 function loop(t){raf=requestAnimationFrame(loop);if(!G){cancelAnimationFrame(raf);raf=0;return}const dt=Math.min(.05,(t-last)/1000||0);last=t;if(!G.paused){acc+=dt;let n=0;while(acc>=1/60&&n++<4){step(1/60);acc-=1/60;if(!G)return}}hud();draw(dt)}
 window.__t={get G(){return G},step,startMatch,clubSide,natSide,NAT};
 fit();load();go('menu');
+if('serviceWorker' in navigator&&/onrender\.com$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
