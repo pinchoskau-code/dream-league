@@ -256,7 +256,28 @@ function realSquad(id){const src=REAL[id];if(!src)return null;const t=TEAMS[id],
  const sq=rows.map(x=>{const v=parseFloat(x[4]),age=parseInt(x[5]),mn=+x[6]||0;let rt;if(v>0){rt=v>=1?76+5.2*Math.log2(v):76+4.2*Math.log2(Math.max(v,.03));if(age>=30)rt+=Math.min(7,(age-29)*.9);if(x[1]==='GK')rt+=3}else if(hasV)rt=63+r()*6;else rt=t.rating-9+11*Math.sqrt(mn/mx)+(r()-.5)*3;
   return{id:NID++,n:x[3],p:x[1],r:clamp(Math.round(rt),52,90),a:age||19+(r()*13|0),num:+x[0]||0,nat:x[2]||undefined,real:1}});ensureNums(sq);return sq}
 const HAIRC=['#15110d','#2b1d14','#3d2a1a','#5a3d22','#8a6a3a','#c8a55c','#101010','#6e6e6e'];
-function lookOf(p){if(p.look)return p.look;const h=((p.id||1)*2654435761>>>0),a=h%100,b=(h>>>8)%100,c=(h>>>16)%100;return{hair:a<38?0:a<58?1:a<68?2:a<78?3:a<86?4:a<93?5:6,hc:HAIRC[(h>>>4)%(a<86?6:8)],beard:b<55?0:b<82?1:2,h:(p.gk?1.02:.97)+c/100*.07,b:.95+((h>>>24)%100)/100*.12}}
+const LOOKS={
+'הישאם לאיוס':{hair:11,hc:'#15110d',beard:1,sk:'#dcae86'},
+'אלעד מדמון':{hair:7,hc:'#15110d',beard:4,sk:'#c99468'},
+'יון ניקולסקו':{hair:0,hc:'#3a2a1c',top:1,hc2:'#e8dcae',beard:0,sk:'#f1cba8'},
+'אושר דוידה':{hair:1,hc:'#15110d',beard:3,sk:'#dcae86'},
+'איתמר נוי':{hair:11,hc:'#5a3d22',beard:3,sk:'#eec4a0'},
+'עידו שחר':{hair:0,hc:'#a35a30',beard:1,bc:'#a85f36',sk:'#f3cdb0'},
+"כריסטיאן בליץ'":{hair:1,hc:'#3d2a1a',beard:3,sk:'#eec4a0'},
+'איסוף סיסוקו':{hair:9,hc:'#101010',beard:2,sk:'#5a3a26'},
+'הליו וארלה':{hair:7,hc:'#101010',beard:5,sk:'#6a452c'},
+'דור פרץ':{hair:10,hc:'#101010',beard:4,sk:'#cf9c6e'},
+'אסטר סוקלר':{hair:0,hc:'#15110d',beard:3,sk:'#dcae86'},
+'איתי בן חמו':{hair:11,hc:'#15110d',beard:5,sk:'#d9a878'},
+'טייריס אסנטה':{hair:9,hc:'#15110d',beard:4,sk:'#c08a5e'},
+'שגיב יחזקאל':{hair:11,hc:'#2b1d14',beard:6,sk:'#dcae86'},
+'רז שלמה':{hair:7,hc:'#15110d',beard:1,sk:'#cf9c6e'},
+'נועם בן הרוש':{hair:0,hc:'#3d2a1a',beard:3,sk:'#eec4a0'},
+'מוחמד עלי קמארה':{hair:1,hc:'#101010',beard:4,sk:'#5a3a26'},
+"ג'יימס טברנייר":{hair:7,hc:'#15110d',beard:2,sk:'#b98558'},
+'אופק מליקה':{hair:8,hc:'#101010',beard:3,sk:'#e0b48c'}};
+function skinOf(p){const l=LOOKS[p.n];return(l&&l.sk)||SKIN[p.id*7%5]}
+function lookOf(p){if(p.look)return p.look;if(LOOKS[p.n]&&!p._g){p._g=1;const g=lookOf(p);p._g=0;return Object.assign(g,LOOKS[p.n])}const h=((p.id||1)*2654435761>>>0),a=h%100,b=(h>>>8)%100,c=(h>>>16)%100;return{hair:a<38?0:a<58?1:a<68?2:a<78?3:a<86?4:a<93?5:6,hc:HAIRC[(h>>>4)%(a<86?6:8)],beard:b<55?0:b<82?1:2,h:(p.gk?1.02:.97)+c/100*.07,b:.95+((h>>>24)%100)/100*.12}}
 function sn(n){const w=(n||'').split(' ');return w.length>2?w.slice(-2).join(' '):w[w.length-1]}
 function genPlayer(r,pos,base,pool){const n=pool?POOL[pool][r()*POOL[pool].length|0]:FN[r()*FN.length|0]+' '+LN[r()*LN.length|0];
   return{id:NID++,n,p:pos,r:clamp(Math.round(base+(r()+r()+r()-1.5)*7),40,92),a:18+(r()*16|0)}}
@@ -298,7 +319,7 @@ function shirtSvg(k,h){const id='cp'+(CID++),P='<path d="M12 4 4 10l4 8 5-3v25h1
  return`<svg viewBox="0 0 44 44" style="height:${h};vertical-align:middle"><clipPath id="${id}">${P}</clipPath><g clip-path="url(#${id})"><rect width="44" height="44" fill="${k.a}"/>${pt}</g><g fill="none" stroke="${k.b}" stroke-width="1.6">${P}</g><g fill="none" stroke="#0009" stroke-width=".5">${P}</g></svg>`}
 function stars(r){return`<span class="stars">${'★'.repeat(r>=78?5:r>=72?4:r>=66?3:r>=61?2:1)}</span>`}
 const SKIN=['#f0c9a4','#e0ac7e','#c68a5c','#9a6a44','#6e4a30'];
-function avatar(p,kit){const sk=SKIN[p.id*7%5];return`<svg viewBox="0 0 40 40"><path d="M5 40c0-11 6-17 15-17s15 6 15 17z" fill="${kit[0]}" stroke="${kit[1]}" stroke-width="1.5"/><circle cx="20" cy="14" r="8" fill="${sk}"/><path d="M12 13a8 8 0 0 1 16 0c-3-4-13-4-16 0z" fill="#2b1d14"/></svg>`}
+function avatar(p,kit){const sk=skinOf(p),l=LOOKS[p.n]||{},hc=l.hc2||l.hc||'#2b1d14',bd=l.beard,bc=l.bc||l.hc||'#2b1d14';return`<svg viewBox="0 0 40 40"><path d="M5 40c0-11 6-17 15-17s15 6 15 17z" fill="${kit[0]}" stroke="${kit[1]}" stroke-width="1.5"/><circle cx="20" cy="14" r="8" fill="${sk}"/>${bd===1||bd===6?`<path d="M12.3 15a8 8 0 0 0 15.4 0c-2 3.5-13.4 3.5-15.4 0z" fill="${bc}"/>`:bd===3?`<path d="M12.3 15a8 8 0 0 0 15.4 0c-2 3.5-13.4 3.5-15.4 0z" fill="${bc}" opacity=".35"/>`:bd?`<path d="M17 19.5q3 1.6 6 0l-.6 2.2q-2.4 1-4.8 0z" fill="${bc}"/>`:''}<path d="${l.hair===9||l.hair===3?'M10.5 14a9.5 9.5 0 0 1 19 0c-3-5-16-5-19 0z':'M12 13a8 8 0 0 1 16 0c-3-4-13-4-16 0z'}" fill="${hc}"/></svg>`}
 
 /* ---------- career state ---------- */
 let S=null;const KEY='dreamleague_il_v3';
@@ -578,7 +599,7 @@ function endReplay(){$('#rpb').style.display='none';$('#rpx').style.display='non
 const PW=105,PH=68,GH=5.6,CY=PH/2;
 let G=null;const joy={x:0,y:0,m:0},KEYS={};let sprint=false;
 function mkP(src,slot,ti,i,side){const pos=slot[0],off=src.p===pos?0:(pos==='GK'||src.p==='GK'?25:6),r=src.r-off,st=pstats(src);
- return{id:src.id,n:src.n,nat:src.nat,look:src.look,fit:fitOf(src),fk:clamp(1.3-(st[2]-50)*.009,.75,1.4)*(pos==='GK'?.45:1),inj:null,injf:1,r,pos,gk:pos==='GK',team:ti,num:src.num||i+1,yc:0,out:0,sk:SKIN[src.id*7%5],hx:slot[1],hy:slot[2],x:0,y:0,vx:0,vy:0,dx:side,dy:0,ph:R()*6,ms:6.6+(st[0]-off-65)*.026,sht:st[8]-off,def:st[5]-off,stun:0,noPick:0,tk:0,dec:0,hold:0,slide:0,jk:0,dive:0,dvx:0,dvy:0,rt:0,tkl:0,fall:0,kp:.5,sld:0,kt:0,slot,hands:0,setp:0,feint:0,run:0,hd:0,bk:0,hdc:0,thr:0,gst:0,blkT:0,gdn:0,dvt:'d',dvh:0,one:0}}
+ return{id:src.id,n:src.n,nat:src.nat,look:src.look,fit:fitOf(src),fk:clamp(1.3-(st[2]-50)*.009,.75,1.4)*(pos==='GK'?.45:1),inj:null,injf:1,r,pos,gk:pos==='GK',team:ti,num:src.num||i+1,yc:0,out:0,sk:skinOf(src),hx:slot[1],hy:slot[2],x:0,y:0,vx:0,vy:0,dx:side,dy:0,ph:R()*6,ms:6.6+(st[0]-off-65)*.026,sht:st[8]-off,def:st[5]-off,stun:0,noPick:0,tk:0,dec:0,hold:0,slide:0,jk:0,dive:0,dvx:0,dvy:0,rt:0,tkl:0,fall:0,kp:.5,sld:0,kt:0,slot,hands:0,setp:0,feint:0,run:0,hd:0,bk:0,hdc:0,thr:0,gst:0,blkT:0,gdn:0,dvt:'d',dvh:0,one:0}}
 function startMatch(cfg){AU.init();goFS(1);const a=cfg.a,b=cfg.b;const ka=kitArr(kitsOf(a.t)[S&&a.t.id===S.team?S.kitSel||0:0]);let kb=kitsOf(b.t).map(kitArr).find(k=>cdist(ka[0],k[0])>130)||Object.assign(['#1b1b22','#eeeeee'],{st:0});
  const user=cfg.user===undefined?0:cfg.user;
  G={cfg,user,teams:[{t:a.t,form:a.form,side:1,score:0,kit:ka,pl:a.pl.map((p,i)=>mkP(p,FORMS[a.form][i],0,i,1))},{t:b.t,form:b.form,side:-1,score:0,kit:kb,pl:b.pl.map((p,i)=>mkP(p,FORMS[b.form][i],1,i,-1))}],
@@ -756,7 +777,7 @@ function onStop(){if(G.user<0)return;if(G.addPend){showAdd();return}const ai=1-G
  if(want){const c=on.filter(e=>want==='FW'?e[0].pos==='DF'||e[0].pos==='MF':e[0].pos==='FW').sort((a,z)=>a[0].r-z[0].r)[0];if(c&&on.filter(e=>e[0].pos===c[0].pos).length>2)out=c}
  const pos=want||out[0].pos;let bi=-1,br=-1;G.benchB.forEach((q,i)=>{if(q.p===pos&&q.r>br){br=q.r;bi=i}});if(bi<0)G.benchB.forEach((q,i)=>{if(q.p!=='GK'&&q.r>br){br=q.r;bi=i}});if(bi<0)return;
  G.nsub=min+6+R()*7;aiSub(out[0],out[1],bi)}
-function aiSub(p,idx,bi){const ai=p.team,T=G.teams[ai];if(bi==null){let br=-1;bi=0;G.benchB.forEach((q,i)=>{const v=q.r+(q.p===p.pos?20:0)-(q.p==='GK'&&p.pos!=='GK'?60:0);if(v>br){br=v;bi=i}})}const src=G.benchB.splice(bi,1)[0],np=mkP(src,p.slot,ai,idx,T.side),old={n:p.n,num:p.num,sk:p.sk};['id','n','r','sk','ms','sht','def','num','nat','fit','fk','inj','injf'].forEach(k=>p[k]=np[k]);p.yc=0;if(p.stun<9){p.stun=0;p.fall=0}G.subsB--;if(R3.ok&&R3.pm&&R3.pm.get(p)){const m=R3.pm.get(p);m.skin.color.set(p.sk);R3.back(m,p)}
+function aiSub(p,idx,bi){const ai=p.team,T=G.teams[ai];if(bi==null){let br=-1;bi=0;G.benchB.forEach((q,i)=>{const v=q.r+(q.p===p.pos?20:0)-(q.p==='GK'&&p.pos!=='GK'?60:0);if(v>br){br=v;bi=i}})}const src=G.benchB.splice(bi,1)[0],np=mkP(src,p.slot,ai,idx,T.side),old={n:p.n,num:p.num,sk:p.sk};['id','n','r','sk','ms','sht','def','num','nat','fit','fk','inj','injf'].forEach(k=>p[k]=np[k]);p.yc=0;if(p.stun<9){p.stun=0;p.fall=0}G.subsB--;if(R3.ok&&R3.pm&&R3.pm.get(p)){const m=R3.pm.get(p);m.skin.color.set(p.sk);R3.back(m,p);R3.relook(m,p)}
  G.subQ.push({p,old,ph:0,t:0,ai:1});if(G.state!=='subshow'){G.prev=G.state;G.pst=G.st;G.state='subshow';showSub()}}
 function step(dt){const b=G.ball;G.t0+=dt;if(G.addT>0)G.addT-=dt;if(G.state==='done')return;netStep(dt);for(const c of G.cw)if(c.m!=='idle'){c.t-=dt;c.e+=((c.t>.35?1:0)-c.e)*Math.min(1,7*dt);if(c.t<=0){c.m='idle';c.e=0}}
  if(G.state==='celeb'){celebStep(dt);return}
@@ -862,7 +883,7 @@ function menuOv(kind){G.paused=true;const a=G.teams[0],b=G.teams[1],ht=kind==='h
  $('#ovr').onclick=()=>{G.paused=false;$('#ov').style.display='none';if(G.subQ.length){G.prev=G.state;G.pst=G.st;G.state='subshow';G.st=2.6;showSub()}};$('#ovs').onclick=()=>subOv(kind,null);if(!ht)$('#ovq').onclick=()=>{const r=G.cfg.onEnd(G.teams[0].score,G.teams[1].score,true,[])||{};closeMatch();r.next&&r.next()}}
 function subOv(kind,sel){const T=G.teams[0];showOv(`<h2 style="font-size:1.2rem">חילופים · נותרו ${G.subsLeft}</h2><div class="mut">בחר מי יוצא (ימין) ואז מי נכנס מהספסל (שמאל)</div><div class="subg"><div>${T.pl.map((p,i)=>p.out?`<div class="sur" style="opacity:.4"><span class="num">${p.num}</span><span class="n">${p.nat?flag(p.nat)+' ':''}${p.n} 🟥</span></div>`:`<div class="sur ${sel===i?'on':''}" data-o="${i}"><span class="num">${p.num}</span><span class="pos p${p.pos}">${PL[p.pos]}</span><span class="n">${p.nat?flag(p.nat)+' ':''}${p.n}${p.yc?' 🟨':''}${p.inj?' <span style="background:#fff;color:#e01b24;border-radius:.15rem;padding:0 .15rem">✚</span>':''}</span><b class="rt">${p.r}</b><span style="font-size:.7rem;min-width:2.2rem;color:${p.fit>=75?'#3ddc84':p.fit>=50?'#ffe14d':'#ff6b5e'}">${Math.round(p.fit)}%</span></div>`).join('')}</div><div>${G.bench.map((q,i)=>`<div class="sur" data-i="${i}"><span class="num">${q.num||''}</span><span class="pos p${q.p}">${PL[q.p]}</span><span class="n">${q.nat?flag(q.nat)+' ':''}${q.n}</span><b class="rt">${q.r}</b><span style="font-size:.7rem;min-width:2.2rem">${Math.round(fitOf(q))}%</span></div>`).join('')||'<div class="mut">הספסל ריק</div>'}</div></div><button class="bb go" id="ovb" style="margin:.3rem auto 0;min-width:8rem">סיום</button>`);
  $('#ovc').querySelectorAll('[data-o]').forEach(e=>e.onclick=()=>subOv(kind,+e.dataset.o));$('#ovc').querySelectorAll('[data-i]').forEach(e=>e.onclick=()=>{if(sel==null||!G.subsLeft)return;doSub(sel,+e.dataset.i);subOv(kind,null)});$('#ovb').onclick=()=>menuOv(kind)}
-function doSub(i,bi){const p=G.teams[0].pl[i],src=G.bench.splice(bi,1)[0],np=mkP(src,p.slot,0,i,1),old={n:p.n,num:p.num,sk:p.sk};G.fitOff[p.id]={fit:Math.min(100,p.fit+(1-G.prog)*9),inj:p.inj};['id','n','r','sk','ms','sht','def','num','nat','fit','fk','inj','injf'].forEach(k=>p[k]=np[k]);if(p.stun<9){p.stun=0;p.fall=0}p.yc=0;G.subsLeft--;G.subQ.push({p,old,ph:0,t:0});if(R3.ok&&R3.pm&&R3.pm.get(p)){const m=R3.pm.get(p);m.skin.color.set(p.sk);R3.back(m,p)}say('sub',p,1)}
+function doSub(i,bi){const p=G.teams[0].pl[i],src=G.bench.splice(bi,1)[0],np=mkP(src,p.slot,0,i,1),old={n:p.n,num:p.num,sk:p.sk};G.fitOff[p.id]={fit:Math.min(100,p.fit+(1-G.prog)*9),inj:p.inj};['id','n','r','sk','ms','sht','def','num','nat','fit','fk','inj','injf'].forEach(k=>p[k]=np[k]);if(p.stun<9){p.stun=0;p.fall=0}p.yc=0;G.subsLeft--;G.subQ.push({p,old,ph:0,t:0});if(R3.ok&&R3.pm&&R3.pm.get(p)){const m=R3.pm.get(p);m.skin.color.set(p.sk);R3.back(m,p);R3.relook(m,p)}say('sub',p,1)}
 /* user actions */
 function uDir(p){let[wx,wy]=jw();if(joy.m<.2){wx=p.dx;wy=p.dy}const n=hyp(wx,wy)||1;return[wx/n,wy/n]}
 function live(){return G&&G.state==='play'&&G.user>=0&&G.ctrl}
@@ -1019,8 +1040,8 @@ const R3={ok:false,
   H.shirt=M([P(cy(.215,.175,.5,14),.6,1,1,0,.36,0),P(sp,.085,.07,.09,0,.575,.17),P(sp,.085,.07,.09,0,.575,-.17),P(sp,.07,.13,.175,.028,.455,0),P(sp,.06,.15,.17,-.03,.44,0),P(sp,.07,.035,.15,0,.6,0),P(cy(.075,.1,.05,12),1,1,1,0,.625,0)]);
   H.head=M([P(cy(.052,.058,.11,10),1,1,1,0,.665,0),P(sp,.112,.138,.103,.008,.8,0),P(sp,.09,.085,.088,.022,.735,0),P(sp,.02,.034,.014,0,.795,.105),P(sp,.02,.034,.014,0,.795,-.105),P(sp,.024,.03,.02,.122,.782,0)]);
   H.face=M([P(sp,.012,.014,.017,.108,.815,.042),P(sp,.012,.014,.017,.108,.815,-.042),P(bx,.012,.008,.042,.112,.842,.042),P(bx,.012,.008,.042,.112,.842,-.042),P(bx,.01,.008,.05,.107,.733,0)]);
-  H.hair=[M([P(sp,.12,.1,.11,-.012,.866,0),P(sp,.1,.11,.104,-.045,.822,0)]),M([P(sp,.116,.088,.107,-.006,.86,0)]),M([P(sp,.122,.1,.112,-.012,.866,0),P(sp,.1,.11,.106,-.045,.822,0),P(sp,.085,.17,.108,-.072,.76,0)]),M([P(sp,.15,.13,.14,-.012,.885,0)]),null,M([P(sp,.12,.1,.11,-.012,.866,0),P(sp,.1,.11,.104,-.045,.822,0),P(sp,.048,.048,.048,-.14,.87,0)]),M([P(sp,.123,.105,.112,-.01,.868,0),P(sp,.1,.11,.104,-.045,.822,0),P(sp,.06,.05,.09,.07,.9,0)])];
-  H.beard=[null,M([P(sp,.086,.07,.089,.028,.716,0)]),M([P(sp,.04,.045,.046,.086,.706,0)])];
+  H.hair=[M([P(sp,.12,.1,.11,-.012,.866,0),P(sp,.1,.11,.104,-.045,.822,0)]),M([P(sp,.116,.088,.107,-.006,.86,0)]),M([P(sp,.122,.1,.112,-.012,.866,0),P(sp,.1,.11,.106,-.045,.822,0),P(sp,.085,.17,.108,-.072,.76,0)]),M([P(sp,.15,.13,.14,-.012,.885,0)]),null,M([P(sp,.12,.1,.11,-.012,.866,0),P(sp,.1,.11,.104,-.045,.822,0),P(sp,.048,.048,.048,-.14,.87,0)]),M([P(sp,.123,.105,.112,-.01,.868,0),P(sp,.1,.11,.104,-.045,.822,0),P(sp,.06,.05,.09,.07,.9,0)]),M([P(sp,.104,.062,.094,.004,.892,0)]),M([P(sp,.123,.1,.112,-.008,.868,0),P(sp,.1,.11,.104,-.045,.822,0),P(sp,.052,.036,.1,.083,.872,0)]),M([P(sp,.133,.112,.124,-.008,.882,0),P(sp,.06,.05,.06,.07,.93,.05),P(sp,.06,.05,.06,.07,.93,-.05),P(sp,.06,.05,.06,-.05,.96,0)]),M([P(sp,.12,.1,.11,-.012,.866,0),P(sp,.1,.11,.104,-.045,.822,0),P(sp,.105,.062,.096,-.018,.918,0),P(sp,.06,.045,.085,.062,.915,0)]),M([P(sp,.11,.07,.098,.002,.89,0),P(sp,.085,.055,.085,.03,.918,0)])];H.htop=M([P(sp,.108,.066,.086,.008,.9,0),P(sp,.06,.04,.08,.08,.888,0)]);
+  H.beard=[null,M([P(sp,.086,.07,.089,.028,.716,0)]),M([P(sp,.03,.026,.04,.094,.7,0)]),M([P(sp,.084,.066,.088,.027,.72,0)]),M([P(sp,.03,.026,.04,.094,.7,0),P(bx,.012,.01,.062,.117,.758,0)]),M([P(bx,.012,.009,.058,.117,.758,0)]),M([P(sp,.09,.078,.092,.03,.712,0),P(bx,.014,.013,.07,.117,.757,0)])];
   H.sleeve=M([P(sp,.062,.06,.06,0,-.01,0),P(cy(.054,.047,.19),1,1,1,0,-.1,0)]);
   H.uarm=M([P(cy(.045,.04,.12),1,1,1,0,-.235,0),P(sp,.042,.045,.042,0,-.285,0),P(sp,.03,.07,.035,.012,-.17,0)]);
   const fingers=(r,l)=>{const o=[P(sp,.036,.05,.02,0,-.305,0),P(cy(.009,.008,.05,6),1,1,1,.034,-.31,0,-.6)];for(let i=0;i<4;i++)o.push(P(cy(r,r*.85,l,6),1,1,1,-.024+i*.016,-.355-(i===1||i===2?.006:0),0));return o};
@@ -1030,13 +1051,15 @@ const R3={ok:false,
   H.calf=M([P(cy(.055,.04,.37,12),1,1,1,0,-.2,0),P(sp,.05,.1,.056,-.016,-.15,0)]);
   H.boot=M([P(sp,.115,.046,.052,.05,-.415,0),P(sp,.05,.05,.048,-.01,-.4,0)]);
   return this.HG=H},
+ hairOn(torso,lk,sk){const T=THREE,H=this.geo(),L=c=>new T.MeshLambertMaterial({color:c}),o=[],add=(ge,c)=>{const me=new T.Mesh(ge,L(c));torso.add(me);o.push(me)},hc=lk.hc||'#2b1d14';const hg=H.hair[lk.hair==null?0:lk.hair];if(hg)add(hg,hc);if(lk.top)add(H.htop,lk.hc2||hc);const bg=H.beard[lk.beard||0];if(bg)add(bg,lk.beard===3?'#'+new T.Color(sk).lerp(new T.Color(lk.bc||hc),.38).getHexString():lk.beard===2||lk.beard===4||lk.beard===5?'#'+new T.Color(sk).lerp(new T.Color(lk.bc||hc),.72).getHexString():lk.bc||hc);return o},
+ relook(m,p){if(!m.torso)return;(m.hm||[]).forEach(x=>m.torso.remove(x));m.hm=this.hairOn(m.torso,lookOf(p),p.sk)},
  model(kit,sk,gk,lk){const T=THREE,H=this.geo(),L=c=>new T.MeshLambertMaterial({color:c}),mt=new T.MeshLambertMaterial({map:this.kitTex(kit)}),msl=L(kit[0]),ms=L(kit[1]),msk=L(sk),mb=L('#15171c'),mg=L('#f4f4f4');lk=lk||{};const mh=L(lk.hc||'#2b1d14');
   const g=new T.Group();g.rotation.order='YXZ';g.scale.set(1.12*(lk.b||1),1.12*(lk.h||1),1.12*(lk.b||1));const B=(w,h,d,m,x,y,z,par)=>{const me=new T.Mesh(this.box,m);me.scale.set(w,h,d);me.position.set(x,y,z);par.add(me);return me},A=(ge,m,par)=>{const me=new T.Mesh(ge,m);par.add(me);return me};
-  const hips=new T.Group();hips.position.y=.97;g.add(hips);A(H.shorts,ms,hips);const torso=new T.Group();hips.add(torso);A(H.shirt,mt,torso);A(H.head,msk,torso);A(H.face,mb,torso);const hg=H.hair[lk.hair==null?0:lk.hair];if(hg)A(hg,mh,torso);const bg=H.beard[lk.beard||0];if(bg)A(bg,mh,torso);
+  const hips=new T.Group();hips.position.y=.97;g.add(hips);A(H.shorts,ms,hips);const torso=new T.Group();hips.add(torso);A(H.shirt,mt,torso);A(H.head,msk,torso);A(H.face,mb,torso);const hm=this.hairOn(torso,lk,sk);
   const arm=[],leg=[];for(const sg of[-1,1]){const sh=new T.Group();sh.position.set(0,.56,sg*.245);torso.add(sh);A(H.sleeve,msl,sh);A(H.uarm,msk,sh);const el=new T.Group();el.position.y=-.28;sh.add(el);if(gk){A(H.farmG,msk,el);A(H.glove,mg,el)}else A(H.farm,msk,el);arm.push({sh,el,sg});
    const th=new T.Group();th.position.set(0,-.08,sg*.1);hips.add(th);A(H.thigh,msk,th);A(H.sleg,ms,th);const kn=new T.Group();kn.position.y=-.42;th.add(kn);A(H.calf,ms,kn);A(H.boot,mb,kn);leg.push({th,kn,sg})}
   const band=B(.12,.06,.12,L('#ffe14d'),0,-.12,0,arm[0].sh);band.visible=false;const bc=document.createElement('canvas');bc.width=64;bc.height=72;const btx=new T.CanvasTexture(bc),bp=new T.Mesh(new T.PlaneGeometry(.34,.4),new T.MeshBasicMaterial({map:btx,transparent:true}));bp.position.set(-.132,.37,0);bp.rotation.y=-Math.PI/2;torso.add(bp);
-  return{g,hips,torso,arm,leg,skin:msk,band,bc,btx,ink:lum(kit[0])>.55?'#111':'#fff'}},
+  return{g,hips,torso,hm,arm,leg,skin:msk,band,bc,btx,ink:lum(kit[0])>.55?'#111':'#fff'}},
  back(m,p){const x=m.bc.getContext('2d');x.clearRect(0,0,64,72);x.fillStyle=m.ink;x.textAlign='center';x.font='900 12px Heebo,Arial,sans-serif';x.fillText(sn(p.n).split(' ').slice(-1)[0].slice(0,9),32,14);x.font='900 44px Heebo,Arial,sans-serif';x.fillText(p.num,32,58);m.btx.needsUpdate=true;m.band.visible=!!p.cap},
  celeb(L){const T=THREE,sc=this.sc,cx=PW/2,kit=G.teams[G.user].kit,g=new T.Group(),Lm=c=>new T.MeshLambertMaterial({color:c}),bx=(w,h,d,m,x,y,z)=>{const me=new T.Mesh(this.box,m);me.scale.set(w,h,d);me.position.set(x,y,z);g.add(me);return me},dk=Lm('#141a26'),gd=new T.MeshLambertMaterial({color:'#e9bb2d',emissive:'#5a4200'}),sv=new T.MeshLambertMaterial({color:'#dfe4ea',emissive:'#3a3d42'});
   bx(8.8,.6,3,dk,0,.3,-.3);bx(8.8,.4,1.3,Lm('#1c2434'),0,.8,-1.15);bx(8.8,.08,.06,gd,0,.56,1.22);bx(8.8,.08,.06,gd,0,.04,1.22);for(const sd of[-1,1]){bx(.65,.4,1.6,dk,sd*4.72,.2,.4);bx(.65,.2,1.6,dk,sd*5.37,.1,.4);bx(.16,4,.16,Lm('#2a3344'),sd*4.3,2,-1.9)}
