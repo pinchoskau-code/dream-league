@@ -158,6 +158,9 @@ body.port .cl{grid-template-columns:1fr}
 #bC{width:3.4rem;height:5rem;right:1.5rem;bottom:6.2rem}
 .pad.dn{background:rgba(255,255,255,.5)}
 #match.intro #joy,#match.intro #pads{visibility:hidden}
+#vw{display:none}#match.viewer>*:not(#gl):not(#vw){display:none!important}#match.viewer #vw{display:block;position:absolute;inset:0;z-index:60;touch-action:none;direction:rtl}
+#vwx{position:absolute;top:.6rem;right:.6rem;height:2.4rem;padding:0 1rem;border-radius:.6rem;border:0;background:#fff;color:#111;font-weight:900;font-size:1rem}#vwt{position:absolute;top:.75rem;left:50%;transform:translateX(-50%);background:rgba(10,16,24,.72);color:#fff;padding:.35rem .9rem;border-radius:.6rem;font-weight:800;pointer-events:none;white-space:nowrap}#vwh{position:absolute;bottom:.7rem;left:50%;transform:translateX(-50%);background:rgba(10,16,24,.6);color:#dfe6ee;padding:.3rem .8rem;border-radius:.6rem;font-size:.85rem;pointer-events:none;white-space:nowrap}
+.rsr{display:flex;gap:.5rem;align-items:center;padding:.22rem 0}.rsr>b{min-width:1.6rem;height:1.6rem;border-radius:.35rem;color:#fff;display:grid;place-items:center;font-size:.85rem}.sqg{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:0 1.2rem}
 #ov{position:absolute;inset:0;background:rgba(5,10,18,.86);display:none;align-items:center;justify-content:center;padding:1rem;direction:rtl}
 #ov .pn{width:100%;max-width:34rem;text-align:center;max-height:96%;overflow:auto}
 .subg{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;text-align:start;margin:.3rem 0}.subg .sur.on{outline:.15rem solid var(--acc)}
@@ -167,7 +170,7 @@ body.port .cl{grid-template-columns:1fr}
 <body>
 <div id="root"><div id="app"><div id="bar"></div><div id="scr"></div><div id="tick"></div></div>
 <div id="match">
-  <canvas id="gl"></canvas><canvas id="cv"></canvas>
+  <canvas id="gl"></canvas><canvas id="cv"></canvas><div id="vw"><button id="vwx">✕ חזרה</button><div id="vwt"></div><div id="vwh">אצבע אחת: סיבוב · שתי אצבעות: זום והזזה</div></div>
   <button id="pz">❚❚</button><button id="tkb">👟 החלף בועט</button>
   <div id="sb"><span class="tm2" id="sbA"></span><span class="sc" id="sbS">0 - 0</span><span class="tm2" id="sbB"></span><span class="ck" id="sbC">00:00</span><span class="ad" id="sbD"></span></div><div id="pip"><b id="pipn"></b><small>תוספת זמן</small></div>
   <div id="cap"></div><div id="rpb">⟲ הילוך חוזר</div><div id="rpx"><button id="rpp">⏸ עצור</button><button id="rps">🐢 איטי</button><button id="rpf">⏩ מהיר</button><button id="rpa">🔁 צפה שוב</button><button id="rpc">▶ המשך</button></div><div id="lu"></div><div id="fl"></div><div id="ban"></div><div id="big"></div><div id="l3"></div>
@@ -345,7 +348,7 @@ function strength(id){const sq=S.sq[id];if(id===S.team){let s=0;S.lineup.forEach
   return sq.slice().sort((a,b)=>b.r-a.r).slice(0,11).reduce((s,p)=>s+p.r,0)/11}
 function pois(l){let L=Math.exp(-l),k=0,p=1;do{k++;p*=R()}while(p>L);return k-1}
 function simScore(ra,rb){return[pois(1.3*Math.exp((ra-rb)/13)+.15),pois(1.3*Math.exp((rb-ra)/13))]}
-function applyRes(h,a,gh,ga){const H=S.tb[h],A=S.tb[a];H.p++;A.p++;H.gf+=gh;H.ga+=ga;A.gf+=ga;A.ga+=gh;if(gh>ga){H.w++;A.l++;H.pts+=3}else if(gh<ga){A.w++;H.l++;A.pts+=3}else{H.d++;A.d++;H.pts++;A.pts++}}
+function applyRes(h,a,gh,ga){(S.rs||(S.rs=[])).push([h,a,gh,ga]);if(S.rs.length>480)S.rs.splice(0,S.rs.length-480);const H=S.tb[h],A=S.tb[a];H.p++;A.p++;H.gf+=gh;H.ga+=ga;A.gf+=ga;A.ga+=gh;if(gh>ga){H.w++;A.l++;H.pts+=3}else if(gh<ga){A.w++;H.l++;A.pts+=3}else{H.d++;A.d++;H.pts++;A.pts++}}
 function myFix(){const rd=S.fx[myLg()][S.round];return rd?rd.find(f=>f[0]===S.team||f[1]===S.team):null}
 function playRound(myGoals,opGoals,scorers){recoverAll();const L=myLg(),sq=S.sq[S.team];
   if(!scorers){scorers=[];const att=S.lineup.map(id=>sq.find(p=>p.id===id)).filter(p=>p.p==='FW'||p.p==='MF');for(let i=0;i<myGoals;i++)scorers.push(att[R()*att.length|0].id)}
@@ -412,7 +415,7 @@ function pcard(p,slot,kit,sel,style){return`<div class="pc ${sel===p.id?'sel':''
 const V={
 menu(){const has=!!S||load();hdr('ליגת החלומות');scr.innerHTML=`<div class="hero"><h1>ליגת החלומות</h1><p class="mut">כדורגל ישראלי · ליגת העל והלאומית</p></div><div class="menu">
  ${has?`<button class="bb go" data-a="go" data-v="hub">המשך קריירה · ${TEAMS[S.team].short}</button>`:''}
- <button class="bb ${has?'gray':'go'}" data-a="go" data-v="pick">קריירה חדשה</button><button class="bb gray" data-a="go" data-v="cup">🌍 גביע הנבחרות</button>${DIP?'<button class="bb" data-a="install">📲 התקן כאפליקציה בטלפון</button>':''}</div>
+ <button class="bb ${has?'gray':'go'}" data-a="go" data-v="pick">קריירה חדשה</button><button class="bb gray" data-a="go" data-v="clubs">🏟 מועדונים ואצטדיונים</button><button class="bb gray" data-a="go" data-v="cup">🌍 גביע הנבחרות</button>${DIP?'<button class="bb" data-a="install">📲 התקן כאפליקציה בטלפון</button>':''}</div>
  <p class="mut" style="text-align:center;margin-top:.8rem">המשחק תמיד לרוחב · החזק את הטלפון שוכב</p>`},
 pick(){hdr('קריירה חדשה','menu');scr.innerHTML=`<div class="note">כל קריירה מתחילה בליגה הלאומית: 14 שחקנים, אצטדיון עירוני קטן, וקלף אחד של שחקן מליגת העל.</div><button class="bb go" style="width:100%;height:2.8rem;margin-bottom:.6rem" data-a="newcu">✚ צור קבוצה משלך · שם, סמל ומדים</button>
  <div class="pick">${Object.values(TEAMS).filter(t=>t.lg===1&&t.id!=='usr').map(t=>`<button data-a="start" data-id="${t.id}">${crest(t,3.2)}<span>${t.name}</span>${stars(t.rating)}</button>`).join('')}</div>`},
@@ -435,7 +438,7 @@ hub(){if(S.cards)return go('cards');const t=TEAMS[S.team],L=myLg(),f=myFix(),tot
  <div class="pn" data-a="go" data-v="squad"><div class="ph"><span>ניהול קבוצה</span><span>‹</span></div><div class="pb"><div class="fxr"><div style="width:3.5rem;position:relative;height:4.4rem">${pcard(best,null,kit,null,'position:static;transform:none')}</div><div><div class="dsp" style="font-size:1.3rem">${S.form}</div><svg viewBox="0 0 80 100" style="height:4.6rem"><rect x="4" y="4" width="72" height="92" fill="#2a8a3e" stroke="#fff"/><circle cx="40" cy="50" r="9" fill="none" stroke="#fff" stroke-width=".8"/>${dots}</svg></div><div><div class="mut">עוצמת הרכב</div><div class="dsp" style="font-size:1.8rem;color:var(--acc)">${strength(S.team).toFixed(0)}</div></div></div></div></div>
  <div class="pn" data-a="go" data-v="market"><div class="ph"><span>העברות</span><span>‹</span></div><div class="pb"><div class="fxr">${mk?`<div style="width:3.5rem">${pcard(mk,null,['#dfe6ee','#8fa3ba'],null,'position:static;transform:none')}</div><div style="text-align:start"><b style="font-size:1rem">${mk.n}</b><div class="mut">הכוכב בשוק · ${PL[mk.p]}</div><div style="color:var(--coin);font-weight:900">🪙 ${price(mk.r).toLocaleString()}</div></div>`:''}<div><div class="mut">שחקנים בשוק</div><div class="dsp" style="font-size:1.8rem">${S.mk.length}</div></div></div></div></div>
  <div class="pn" data-a="go" data-v="club"><div class="ph"><span>המועדון שלי</span><span>‹</span></div><div class="pb"><div class="fxr">${stadSvg(S.stad,kit,'5.4rem')}<div style="text-align:start"><b>${st[2]}</b><div class="mut">${st[0].toLocaleString()} מושבים</div><div class="mut">הכנסה ממשחק בית 🪙 ${gate()}</div></div></div></div></div>
- </div><div class="quick"><button class="bb gray" data-a="go" data-v="table" data-arg="${L}">📊 טבלה</button><button class="bb gray" data-a="go" data-v="cup">🌍 נבחרות</button><button class="bb gray" data-a="go" data-v="friendly">🤝 ידידות</button><button class="bb gray" data-a="go" data-v="menu">תפריט</button></div></div>`;
+ </div><div class="quick"><button class="bb gray" data-a="go" data-v="table" data-arg="${L}">📊 טבלה</button><button class="bb gray" data-a="go" data-v="clubs">🏟 מועדונים</button><button class="bb gray" data-a="go" data-v="cup">🌍 נבחרות</button><button class="bb gray" data-a="go" data-v="friendly">🤝 ידידות</button><button class="bb gray" data-a="go" data-v="menu">תפריט</button></div></div>`;
  const val=sq.reduce((s,p)=>s+price(p.r),0),tx=`${t.name} &nbsp;•&nbsp; אהדת הקהל: ${S.fans}% &nbsp;•&nbsp; שווי הסגל: 🪙 ${val.toLocaleString()} &nbsp;•&nbsp; ${LGN[L]} · מקום ${sorted(L).indexOf(t.id)+1} &nbsp;•&nbsp; עונה ${S.season} &nbsp;•&nbsp; `;
  const tk=$('#tick');tk.style.display='block';tk.innerHTML=`<span>${tx.repeat(6)}</span>`},
 setup(){const f=myFix();if(!f)return go('hub');const L=myLg(),home=f[0]===S.team,o=f[0]===S.team?f[1]:f[0],A=clubSide(home?S.team:o),B=clubSide(home?o:S.team),wx=wxOf();hdr('לקראת המשחק','hub');
@@ -461,6 +464,17 @@ club(){const t=TEAMS[S.team],kit=[t.c1,t.c2],st=STAD[S.stad],nx=STAD[S.stad+1];c
 statsv(){const r=S.tb[S.team],sq=S.sq[S.team],top=Object.entries(S.gs).map(([id,g])=>[sq.find(p=>p.id===+id),g]).filter(x=>x[0]).sort((a,b)=>b[1]-a[1]).slice(0,8);hdr('סטטיסטיקה','club');
  scr.innerHTML=`<div class="cl"><div class="pn"><div class="ph"><span>העונה</span></div><div class="pb">${[['משחקים',r.p],['ניצחונות',r.w],['תיקו',r.d],['הפסדים',r.l],['שערי זכות',r.gf],['שערי חובה',r.ga],['נקודות',r.pts],['אליפויות',S.titles],['גביע אירופה',S.tro.euc],['ליגת האלופות',S.tro.cl],['הגביע האולטימטיבי',S.tro.ult],['גביעי נבחרות',S.cupWins]].map(x=>`<div class="obj"><span style="flex:1">${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div></div>
  <div class="pn"><div class="ph"><span>מלכי השערים שלנו</span></div><div class="pb">${top.map(x=>`<div class="obj"><span class="pos p${x[0].p}">${PL[x[0].p]}</span><span style="flex:1">${x[0].n}</span><b>⚽ ${x[1]}</b></div>`).join('')||'<div class="mut">עדיין אין שערים העונה.</div>'}</div></div></div>`},
+clubs(){hdr('מועדונים',S?'hub':'menu');const g=l=>(S?S.lg[l].map(id=>TEAMS[id]):Object.values(TEAMS).filter(t=>t.lg===l&&t.id!=='usr')).filter(Boolean).map(t=>`<button data-a="go" data-v="clubv" data-arg="${t.id}">${crest(t,2.8)}<span>${t.short}</span>${stars(t.rating)}</button>`).join('');
+ scr.innerHTML=`<div class="note">לחיצה על מועדון פותחת את הדף שלו: מאמן, אצטדיון בתלת־ממד, תארים, תוצאות אחרונות וסגל.</div><h3 style="margin:.3rem 0 .4rem">${LGN[0]}</h3><div class="pick">${g(0)}</div><h3 style="margin:.9rem 0 .4rem">${LGN[1]}</h3><div class="pick">${g(1)}</div>`},
+clubv(id){const t=TEAMS[id];if(!t)return go('clubs');const sd=stadDb(t),ci=CINFO[id]||[0,0],co=coachOf(id),ord='GKDFMFFW',sq=sqOf(id).slice().sort((a,b)=>ord.indexOf(a.p)-ord.indexOf(b.p)||b.r-a.r),rs=((S&&S.rs)||[]).filter(r=>r[0]===id||r[1]===id).slice(-5).reverse(),mine=S&&S.team===id;hdr(t.name,'clubs');
+ const res=rs.length?rs.map(r=>{const h=r[0]===id,gf=h?r[2]:r[3],ga=h?r[3]:r[2],o=TEAMS[h?r[1]:r[0]],k=gf>ga?['נ','#2fbf6b']:gf<ga?['ה','#e2504a']:['ת','#8b95a1'];return`<div class="rsr"><b style="background:${k[1]}">${k[0]}</b><span style="flex:1">${h?'בית':'חוץ'} · ${o?o.short:''}</span><span class="dsp" dir="ltr">${gf} - ${ga}</span></div>`}).join(''):'<div class="mut">עדיין לא שוחקו משחקי ליגה בקריירה הזו.</div>';
+ const tt=(ci[0]||ci[1])?`${ci[0]?`<div class="rsr"><span style="font-size:1.3rem">🏆</span><span style="flex:1">אליפויות</span><span class="dsp">${ci[0]}</span></div>`:''}${ci[1]?`<div class="rsr"><span style="font-size:1.3rem">🏆</span><span style="flex:1">גביע המדינה</span><span class="dsp">${ci[1]}</span></div>`:''}`:'<div class="mut">ללא אליפות או גביע מדינה.</div>';
+ scr.innerHTML=`<div class="cl"><div class="pn"><div class="pb"><div class="fxr" style="height:auto;gap:.8rem">${crest(t,4.6)}<div style="text-align:start"><b style="font-size:1.1rem">${t.name}</b><div class="mut">${t.city} · ${t.nick}</div><div class="mut">${LGN[S?S.lg[1].includes(id)?1:0:t.lg]}</div>${stars(t.rating)}</div></div>
+  <div class="rsr" data-a="coach" data-id="${id}" style="margin-top:.5rem;cursor:pointer"><span style="font-size:1.2rem">👔</span><span style="flex:1">מאמן: <b>${co||'לא עודכן'}</b></span><span class="mut">✎ עריכה</span></div></div></div>
+  <div class="pn" data-a="stad3d" data-id="${id}" style="cursor:pointer"><div class="ph"><span>אצטדיון</span><span>‹</span></div><div class="pb"><b style="font-size:1.05rem">🏟 ${sd.n}</b><div class="mut">${sd.cap.toLocaleString()} מושבים</div><button class="bb go" style="width:100%;height:2.4rem;margin-top:.5rem">צפייה בתלת־ממד · סיבוב, זום והזזה</button></div></div>
+  <div class="pn"><div class="ph"><span>תארים</span></div><div class="pb">${tt}${mine&&(S.titles||S.cupWins)?`<div class="mut" style="margin-top:.3rem">בקריירה שלך: ${S.titles||0} אליפויות · ${S.cupWins||0} גביעים</div>`:''}</div></div>
+  <div class="pn"><div class="ph"><span>5 תוצאות אחרונות</span></div><div class="pb">${res}</div></div>
+  <div class="pn" style="grid-column:1/-1"><div class="ph"><span>סגל · ${sq.length} שחקנים</span></div><div class="pb"><div class="sqg">${sq.map(p=>`<div class="rsr"><b style="background:#2b3442">${p.num||''}</b><span style="flex:1">${p.n}</span><span class="mut">${PL[p.p]}</span><span class="dsp">${p.r}</span></div>`).join('')}</div></div></div></div>`},
 table(l){l=l|0;const t=sorted(l),n=t.length;hdr('טבלה','hub');scr.innerHTML=`<div style="max-width:44rem;margin:0 auto"><div class="tabs"><button class="tab ${l?'':'on'}" data-a="go" data-v="table" data-arg="0">ליגת העל</button><button class="tab ${l?'on':''}" data-a="go" data-v="table" data-arg="1">הלאומית</button></div>
  <div class="pn"><div class="pb"><div class="trow mut"><span class="num">#</span><span class="n">קבוצה</span><span class="num">מש</span><span class="num">נצ</span><span class="num">ת</span><span class="num">הפ</span><span class="num" style="width:3rem">שערים</span><span class="rt">נק</span></div>
  ${t.map((id,i)=>{const r=S.tb[id],z=(l===0&&i>=n-2)?'var(--bad)':(l===1&&i<2)?'#3ddc84':(l===0&&i===0)?'var(--coin)':'transparent';return`<div class="trow ${id===S.team?'me':''}" style="border-inline-start:.2rem solid ${z}"><span class="num">${i+1}</span>${crest(TEAMS[id],1.4)}<span class="n">${TEAMS[id].short}</span><span class="num">${r.p}</span><span class="num">${r.w}</span><span class="num">${r.d}</span><span class="num">${r.l}</span><span class="num" style="width:3rem;direction:ltr">${r.gf}:${r.ga}</span><span class="rt">${r.pts}</span></div>`}).join('')}</div></div>
@@ -521,6 +535,7 @@ async function unpackSave(code){code=(code||'').replace(/\s+/g,'');const i=code.
 function copyText(t){const done=ok=>toast(ok?'קוד השמירה הועתק ✔':'ההעתקה נכשלה – סמן את הקוד והעתק ידנית');const fb=()=>{try{const a=$('#svc');a.focus();a.select();a.setSelectionRange(0,t.length);done(document.execCommand('copy'))}catch(e){done(false)}};try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>done(true),fb);else fb()}catch(e){fb()}}
 function modal(html){const o=$('#md');o&&o.remove();$('#app').insertAdjacentHTML('beforeend',`<div id="md"><div class="pn"><div class="pb">${html}<button class="bb go" style="margin:.6rem auto 0;min-width:8rem" data-a="mdclose">המשך</button></div></div></div>`)}
 const ACT={
+stad3d(d){stadView(d.id)},coach(d){const v=prompt('שם המאמן',coachOf(d.id));if(v!==null){CO[d.id]=v.trim();try{localStorage.setItem('dl_coach',JSON.stringify(CO))}catch(e){}go('clubv',d.id)}},
 go(d){go(d.v,d.arg)},tn(d){if(d.k==='reset')OPT.tn=Object.assign({},TN0);else OPT.tn[d.k]=clamp(Math.round((TN(d.k)+(+d.val)*.05)*100)/100,.6,1.6);saveOpt();go('tune')},install(){if(DIP){DIP.prompt();DIP=null;go('menu')}},mdclose(){$('#md').remove()},help(){modal('<h2>איך משחקים</h2>'+HELP)},
 start(d){newCareer(d.id);go('cards')},
 newcu(){const cr={sh:0,pt:3,sy:0,c1:'#19c2b0',c2:'#111111',c3:'#ffffff'};ED={mode:'new',name:'',cr,kits:defKits({c1:cr.c1,c2:cr.c2,seed:3}),tab:'cr'};go('edit')},
@@ -570,6 +585,27 @@ cupreset(){CUP=null;go('cup')},
 cupplay(){const C=CUP,i=C.alive.indexOf(C.me),nat=id=>NAT.find(n=>n.id===id);startMatch({a:natSide(nat(C.me)),b:natSide(nat(C.alive[i^1])),home:true,info:'גביע הנבחרות · '+['שמינית גמר','רבע גמר','חצי גמר','גמר'][C.rd],wx:{ic:'🌙',tx:'ערב נעים',t:22,h:'21:00'},onEnd(gm,go_,quit){if(quit){gm=0;go_=3}let pens=null,extra='';if(gm===go_){pens=R()<.5;extra=pens?'ניצחת בפנדלים!':'הפסדת בפנדלים'}cupResolve(gm,go_,pens);return{coins:0,extra,next:()=>go('cup')}}})},
 cupsim(){const C=CUP,i=C.alive.indexOf(C.me),nat=id=>NAT.find(n=>n.id===id),g=simScore(nat(C.me).rating,nat(C.alive[i^1]).rating);cupResolve(g[0],g[1],R()<.5);go('cup')}
 };
+const CINFO={mta:[26,25],hta:[13,16],mhf:[15,6],bjr:[6,8],hbs:[6,4],hpt:[6,2],mnt:[5,1],hhf:[1,4],bny:[1,4],hks:[1,1],hkf:[1,3],hrg:[1,2],mpt:[0,3],bsk:[0,1],hjr:[0,1]};
+const COACH0={bjr:'אלמוג כהן',bsk:'יוסי אבוקסיס',hbs:"רן קוז'וך",hhf:'חיים סילבס',hjr:'ליאור זדה',hpt:'עומר פרץ'};
+let CO={};try{CO=JSON.parse(localStorage.getItem('dl_coach'))||{}}catch(e){}
+const TMPSQ={};
+function coachOf(id){return CO[id]!==undefined?CO[id]:(COACH0[id]||'')}
+function stadDb(t){const s0=S;S=null;try{return stadOf(t)}finally{S=s0}}
+function sqOf(id){const t=TEAMS[id];return(S&&S.sq[id])||TMPSQ[id]||(TMPSQ[id]=realSquad(id)||genSquad(t.seed,t.rating))}
+function stadView(id){const sd=k=>{const t=TEAMS[k],sq=sqOf(k),lu=autoLineup(sq,'4-4-2');return{t,form:'4-4-2',pl:lu.map(pid=>sq.find(p=>p.id===pid)),bench:[],cap:null}},other=Object.keys(TEAMS).find(k=>k!==id&&k!=='usr');
+ startMatch({a:sd(id),b:sd(other),user:-1,wx:wxK('clear'),info:'',onEnd(){return{}}});if(!G)return;
+ G.view={id,a:-1.2,e:.55,r:170,tx:PW/2,ty:CY,tz:4};G.paused=true;G.fly=0;G.teams.forEach(T=>T.pl.forEach(p=>p.hid=1));G.refs.forEach(r=>r.out=1);
+ AU.crowd(0);try{speechSynthesis.cancel()}catch(e){}$('#match').classList.remove('intro');$('#match').classList.add('viewer');{const d=stadDb(TEAMS[id]);$('#vwt').textContent=d.n+' · '+d.cap.toLocaleString()+' מושבים'}
+ if(!R3.ok){$('#match').classList.remove('viewer');closeMatch();toast('התצוגה התלת־ממדית לא זמינה במכשיר הזה');go('clubv',id)}}
+(function(){const el=document.getElementById('vw');if(!el)return;const P=new Map();let pd=0;
+ const pan=(dx,dy)=>{const v=G.view,k=v.r*.0017,ca=Math.cos(v.a),sa=Math.sin(v.a);v.tx=clamp(v.tx+(sa*dx-ca*dy)*k,-160,265);v.ty=clamp(v.ty+(-ca*dx-sa*dy)*k,-190,260)};
+ el.addEventListener('pointerdown',e=>{if(e.target.id==='vwx')return;try{el.setPointerCapture(e.pointerId)}catch(_){}P.set(e.pointerId,[e.clientX,e.clientY]);pd=0});
+ el.addEventListener('pointermove',e=>{if(!G||!G.view||!P.has(e.pointerId))return;const v=G.view,o=P.get(e.pointerId),dx=e.clientX-o[0],dy=e.clientY-o[1];P.set(e.pointerId,[e.clientX,e.clientY]);
+  if(P.size===1){if(e.shiftKey||e.buttons===2)pan(dx,dy);else{v.a-=dx*.006;v.e=clamp(v.e+dy*.005,.02,1.5)}}
+  else{const q=[...P.values()],d=Math.hypot(q[0][0]-q[1][0],q[0][1]-q[1][1]);if(pd&&d>1)v.r=clamp(v.r*pd/d,6,480);pd=d;pan(dx*.5,dy*.5)}});
+ const up=e=>{P.delete(e.pointerId);pd=0};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('contextmenu',e=>e.preventDefault());
+ el.addEventListener('wheel',e=>{if(G&&G.view){G.view.r=clamp(G.view.r*(e.deltaY>0?1.1:.9),6,480);e.preventDefault()}},{passive:false});
+ document.getElementById('vwx').addEventListener('click',e=>{e.stopPropagation();if(!G||!G.view)return;const id=G.view.id;$('#match').classList.remove('viewer');closeMatch();go('clubv',id)})})();
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');goFS();if(!el||el.disabled)return;AU.init();ACT[el.dataset.a](el.dataset)});
 
 /* ---------- audio: crowd + original synthesized chants ---------- */
@@ -1118,7 +1154,8 @@ function fig(p,kit,q){const s=C.F/q[2]*1.3,x=q[0],y=q[1],mv=Math.min(1,hyp(p.vx,
  ctx.fillStyle=p.sk;ctx.beginPath();ctx.arc(x+fx*.04*s,y-1.68*s,.155*s,0,7);ctx.fill();ctx.fillStyle='#2b1d14';ctx.beginPath();ctx.arc(x+fx*.04*s,y-1.71*s,.155*s,Math.PI,0);ctx.fill()}
 function draw(dt){const b=G.ball,c=G.cam,port=G.port;ctx.setTransform(DPR,0,0,DPR,0,0);
  const tx=clamp(b.x+b.vx*.3,port?-4:12,port?PW-14:PW-12),ty=clamp(b.y+b.vy*.2,port?12:4,port?PH-12:PH-8),q=Math.min(1,3.5*dt);c.x+=(tx-c.x)*q;c.y+=(ty-c.y)*q;
- if(G.mvp){const m=G.mvp;const gz=m.gk?.07:0;camSet(m.x+.3,m.y-2.3,1.72+gz,m.x,m.y,1.66+gz);C.F=H*1.15;C.cy=H*.5}
+ if(G.view){const v=G.view,ce=Math.cos(v.e);camSet(v.tx+Math.cos(v.a)*ce*v.r,v.ty+Math.sin(v.a)*ce*v.r,v.tz+Math.sin(v.e)*v.r,v.tx,v.ty,v.tz);C.F=H*1.15;C.cy=H*.5}
+ else if(G.mvp){const m=G.mvp;const gz=m.gk?.07:0;camSet(m.x+.3,m.y-2.3,1.72+gz,m.x,m.y,1.66+gz);C.F=H*1.15;C.cy=H*.5}
  else if(G.state==='walk'&&G.fly>0){const u=clamp(1-G.fly/8.5,0,1),e=u*u*(3-2*u),a=.96+(1-e)*3.7,r=150*Math.pow(20.8/150,e),h=78*Math.pow(3.6/78,e),cx=PW/2,k=e*e;camSet(cx+Math.cos(a)*r,CY+Math.sin(a)*r,h,cx-k,CY+(PH+2-CY)*k,1.3*k);C.F=H*1.12;C.cy=H*.5}
  else if(G.state==='walk'||G.state==='lineup'){const L=PH-9,cx=PW/2;
   if(!G.wd&&doorP()){const D=doorP(),u=Math.min(1,G.wt/13),e=u*u*(3-2*u);camSet(D.x-22+(cx+7-D.x+22)*e,L-9+e*3.5,3.4-e*.7,D.x-3+(cx-D.x+3)*e,D.y+(L+1-D.y)*e,1.3);C.F=H*1.12}
@@ -1628,7 +1665,7 @@ const R3={ok:false,
    f.body.instanceMatrix.needsUpdate=f.head.instanceMatrix.needsUpdate=f.arms.instanceMatrix.needsUpdate=true;if(f.hair)f.hair.instanceMatrix.needsUpdate=true}},
  frame(dt,ctrl){const b=G.ball,cam=this.cam,t=G.t0;cam.position.set(C.px,C.pz,-C.py);cam.up.set(0,1,0);cam.lookAt(C.px+C.f0,C.pz+C.f2,-(C.py+C.f1));cam.fov=2*Math.atan(H/2/C.F)*180/Math.PI;cam.updateProjectionMatrix();
   {const d=this.dl;if(d){const on=!LQ&&this.rn.shadowMap.enabled;if(d.castShadow!==on)d.castShadow=on;this.shOn=on;let gx=G.ball.x,gy=G.ball.y;if(C.f2<-.05){const tt=Math.min(70,C.pz/-C.f2);gx=C.px+C.f0*tt;gy=C.py+C.f1*tt}d.target.position.set(gx,0,-gy);d.position.set(gx+52,44,-gy+38);d.target.updateMatrixWorld()}}
-   for(const[w,g]of this.walls){const vx=PW/2-(w.a[0]+w.b[0])/2,vy=CY-(w.a[1]+w.b[1])/2,vn=hyp(vx,vy);g.visible=C.pz>22||(vx*C.g0+vy*C.g1)/vn<.5}
+   for(const[w,g]of this.walls){const vx=PW/2-(w.a[0]+w.b[0])/2,vy=CY-(w.a[1]+w.b[1])/2,vn=hyp(vx,vy);g.visible=!!G.view||C.pz>22||(vx*C.g0+vy*C.g1)/vn<.5}
   this.pm.forEach((m,p)=>this.pose(m,p,t));
   this.rm.forEach((m,rf)=>{this.pose(m,rf,t);if(rf.ref==='r'){const c=G.card&&G.card.on?G.card:null;m.card.visible=!!c;if(c){m.card.material.color.set(c.col==='y'?'#f5d000':'#e02020');m.arm[1].sh.rotation.set(0,0,3.05);m.arm[1].el.rotation.z=0}else if(G.state==='dead'&&G.sp&&G.sp.type==='fk'&&G.sp.wall&&G.st>1.4&&G.st<3){m.torso.rotation.z=-.95;m.arm[1].sh.rotation.set(0,0,.9);m.hips.position.y=.8}else if(G.sig){m.arm[1].sh.rotation.set(0,0,G.sig.k==='up'?3.05:1.5);m.arm[1].el.rotation.z=0}}
    else if(rf.ref==='f4'){const on=G.state==='subshow'||G.state==='addshow';m.board.visible=on;if(on)for(const a of m.arm){a.sh.rotation.set(-a.sg*.25,0,2.9);a.el.rotation.z=.1}}
@@ -1646,5 +1683,5 @@ try{if(window.USERIG)R3.rigLoad()}catch(e){}window.__t={get G(){return G},step,s
 OPT.tn=Object.assign({},TN0,OPT.tn||{});applyBtn();fit();load();go('menu');
 if('serviceWorker' in navigator&&/onrender\.com$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
-<div id="verTag" style="position:fixed;left:6px;bottom:4px;z-index:99;font:700 11px Arial,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:6px;pointer-events:none">גרסה 43 · טרנר</div></body>
+<div id="verTag" style="position:fixed;left:6px;bottom:4px;z-index:99;font:700 11px Arial,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:6px;pointer-events:none">גרסה 44 · מועדונים</div></body>
 </html>
