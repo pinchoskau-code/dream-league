@@ -1585,8 +1585,8 @@ const R3={ok:false,
    bx(g,L('#b9b6ac'),Math.abs(ax(0)-x0),.06,2.4,(ax(0)+x0)/2,.07,CY);bx(g,L('#b9b6ac'),3,.05,PH+16,x0-sx*1.5,.02,CY);
    if(sx>0){const sxp=ax(0)-9;bx(g,L('#e9eae7'),2.4,7.5,10,sxp,3.75,CY);const p=new T.Mesh(new T.PlaneGeometry(8.6,4.6),new T.MeshBasicMaterial({map:me.sbt||null,color:me.sbt?'#ffffff':'#13223a'}));p.position.set(sxp-1.25,4.6,-CY);p.rotation.y=-PI/2;g.add(p);
     /* five flag poles in a row between the screen and the curved wall, on the side of the plain stand: orange, three Israel flags, orange */
-    const FP=[],fy=CY+7.5,fo=me.tex(96,64,x=>{x.fillStyle='#ee7a1c';x.fillRect(0,0,96,64);x.fillStyle='#ffffff';x.beginPath();x.arc(48,32,13,0,7);x.fill();x.fillStyle='#ee7a1c';x.beginPath();x.arc(48,32,7,0,7);x.fill()}),fi=me.tex(96,64,x=>{x.fillStyle='#ffffff';x.fillRect(0,0,96,64);x.fillStyle='#1c4fb0';x.fillRect(0,8,96,8);x.fillRect(0,48,96,8);x.strokeStyle='#1c4fb0';x.lineWidth=3;for(const d of[1,-1]){x.beginPath();x.moveTo(48,32-13*d);x.lineTo(59,32+7*d);x.lineTo(37,32+7*d);x.closePath();x.stroke()}});
-    for(let i=0;i<5;i++){const fx=ax(0)-2.2-i*1.1;FP.push([fx,0,fy,fx,11,fy]);const f=new T.Mesh(new T.PlaneGeometry(1.9,1.25),new T.MeshBasicMaterial({map:i===0||i===4?fo:fi,side:T.DoubleSide}));f.position.set(fx,10.3,-(fy+1));f.rotation.y=PI/2+.25;g.add(f)}bars(g,L('#d9dcde'),FP,.12)}}
+    const FP=[],fo=me.tex(96,64,x=>{x.fillStyle='#ee7a1c';x.fillRect(0,0,96,64);x.fillStyle='#ffffff';x.beginPath();x.arc(48,32,13,0,7);x.fill();x.fillStyle='#ee7a1c';x.beginPath();x.arc(48,32,7,0,7);x.fill()}),fi=me.tex(96,64,x=>{x.fillStyle='#ffffff';x.fillRect(0,0,96,64);x.fillStyle='#1c4fb0';x.fillRect(0,8,96,8);x.fillRect(0,48,96,8);x.strokeStyle='#1c4fb0';x.lineWidth=3;for(const d of[1,-1]){x.beginPath();x.moveTo(48,32-13*d);x.lineTo(59,32+7*d);x.lineTo(37,32+7*d);x.closePath();x.stroke()}});
+    for(let i=0;i<5;i++){const w=.1+i*.04,fx=ax(w)-1.5,fy=ay(w);FP.push([fx,0,fy,fx,11,fy]);const f=new T.Mesh(new T.PlaneGeometry(1.9,1.25),new T.MeshBasicMaterial({map:i===0||i===4?fo:fi,side:T.DoubleSide}));f.position.set(fx,10.3,-(fy+.95));f.rotation.y=PI/2;g.add(f)}bars(g,L('#d9dcde'),FP,.12)}}
   /* ---------- plaza, ring road, car parks ---------- */
   const asp=L('#3f4246'),lot=L('#8f8f8a');
   {const pt=me.tex(256,256,x=>{x.fillStyle='#b9b2a2';x.fillRect(0,0,256,256);x.strokeStyle='#d8d2c2';x.lineWidth=10;x.strokeRect(0,0,256,256);x.fillStyle='#a8a191';x.fillRect(64,64,128,128)});pt.wrapS=pt.wrapT=T.RepeatWrapping;pt.repeat.set(26,22);
@@ -1948,5 +1948,5 @@ try{if(window.USERIG)R3.rigLoad()}catch(e){}window.__t={get G(){return G},step,s
 OPT.tn=Object.assign({},TN0,OPT.tn||{});applyBtn();fit();load();go('menu');
 if('serviceWorker' in navigator&&/onrender\.com$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
-<div id="verTag" style="position:fixed;left:6px;bottom:4px;z-index:99;font:700 11px Arial,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:6px;pointer-events:none">גרסה 57 · נתניה</div></body>
+<div id="verTag" style="position:fixed;left:6px;bottom:4px;z-index:99;font:700 11px Arial,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:6px;pointer-events:none">גרסה 58 · נתניה</div></body>
 </html>
