@@ -1326,9 +1326,7 @@ const R3={ok:false,
    bx(g,roofM,Math.abs(nx-ix)+3,.35,Math.abs(ny-iy)+3,(nx+ix)/2,RH-.05,(ny+iy)/2);
    {const p1=new T.Mesh(new T.PlaneGeometry(NY,WH),ckM);p1.position.set(nx,WH/2,-(oy+ny)/2);p1.rotation.y=Math.PI/2;g.add(p1);const p2=new T.Mesh(new T.PlaneGeometry(NX,WH),ckM);p2.position.set((ox+nx)/2,WH/2,-ny);g.add(p2)}
    bx(g,concM,1.5,WH+2.2,1.5,nx,(WH+2.2)/2,oy);bx(g,concM,1.5,WH+2.2,1.5,ox,(WH+2.2)/2,ny);
-   {const co=new T.Mesh(new T.ConeGeometry(4.4,11.5,4),pyrM);co.position.set(nx+sx*3.3,5.75,-(ny+sy*3.3));co.rotation.y=Math.PI/4;g.add(co)}
-   bars(g,dark,[[ox,0,oy,ox,WH+1,oy,.5],[ox,WH,oy,nx,WH,oy,.4],[ox,WH,oy,ox,WH,ny,.4],[ox,6.2,oy,nx,6.2,oy,.35],[ox,6.2,oy,ox,6.2,ny,.35],[ox,6.2,oy,nx,WH,oy,.3],[ox,6.2,oy,ox,WH,ny,.3],
-     [TX,20.4,TY,ox,WH+1,oy,.45],[TX,20.4,TY,nx,WH+1.6,oy,.38],[TX,20.4,TY,ox,WH+1.6,ny,.38],[TX,15.3,TY,TX,22.5,TY,.5]],.4);
+   bars(g,dark,[[TX,15.3,TY,TX,21.2,TY,.5]],.4);
    bx(g,concM,13,RH,13,ix+sx*10.5,RH/2,iy+sy*10.5);bx(g,concM,4,3.2,.4,ix+sx*2,1.6,iy+sy*4.2);bx(g,concM,.4,3.2,4,ix+sx*4.2,1.6,iy+sy*2);
    {const tr=new T.Mesh(new T.ConeGeometry(3.2,8.5,3),L('#2a2d31'));tr.position.set(ix+sx*4.4,4.25,-(iy+sy*4.4));tr.rotation.y=Math.atan2(sx,sy)+Math.PI;g.add(tr)}
    if(sx*sy<0){const fr=new T.Mesh(me.box,L('#15191e'));fr.scale.set(9.6,5.4,.5);fr.position.set(ix+sx*3.6,10.2,-(iy+sy*3.6));fr.rotation.y=Math.atan2(-sx,sy);g.add(fr);const sp=new T.Mesh(new T.PlaneGeometry(9,4.8),scrM);sp.position.set(ix+sx*3.3,10.2,-(iy+sy*3.3));sp.rotation.y=Math.atan2(-sx,sy);g.add(sp)}}
@@ -1686,5 +1684,5 @@ try{if(window.USERIG)R3.rigLoad()}catch(e){}window.__t={get G(){return G},step,s
 OPT.tn=Object.assign({},TN0,OPT.tn||{});applyBtn();fit();load();go('menu');
 if('serviceWorker' in navigator&&/onrender\.com$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
-<div id="verTag" style="position:fixed;left:6px;bottom:4px;z-index:99;font:700 11px Arial,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:6px;pointer-events:none">גרסה 45 · פינות טרנר</div></body>
+<div id="verTag" style="position:fixed;left:6px;bottom:4px;z-index:99;font:700 11px Arial,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:6px;pointer-events:none">גרסה 46 · טרנר</div></body>
 </html>
