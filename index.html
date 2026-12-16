@@ -867,7 +867,7 @@ const CPAL=['#1d2026','#1f2a44','#3a3d42','#4a3b2a','#14301f','#5b1f24','#2d2f55
 function coachStyle(i,c1){const o=i%7,v=(i/7|0)%5,dk=CPAL[(i*3)%7],lt=['#e9ecef','#bcd2ea','#d8d2c2','#c9cdd2','#f3f3f3'][v];return{i,o,v,sk:SKIN[(i*2)%5],top:o===1||o===5?c1:o===2?lt:o===6?lt:dk,slv:o===4?lt:null,bot:o===2?'#b9a98a':o===1?'#15171c':o===6?'#1d2026':o===4?'#23262b':dk,long:o!==2,lk:{hair:(i*3)%7,hc:HAIRC[v===4?7:(i*5)%7],beard:i%3,h:.95+((i*3)%8)/100,b:.98+((i*7)%10)*.016},gl:v===1||v===4,cap:v===2,scarf:v===3}}
 function preEnd(){G.pre=null;const v=$('#var');if(v)v.style.display='none';$('#lu').style.display='none';$('#match').classList.remove('intro');AU.hymnStop();const cl=p=>{p.shk=p.pt=p.car=0;p.fr=0;p.shT=null;p.carU=0};G.teams.forEach(T=>T.pl.forEach(cl));G.refs.forEach(cl);if(R3.ok)R3.plinth(0,0,0)}
 function preCam(){const P=G.pre,T=G.wt,L=PH-9,cx=PW/2,E=P.E,D=P.D,rf=G.refs[0],hm=G.cfg.home!==false?0:1,hs=hm?1:-1;let F=1.15;
- if(G.fly>0){const tf=8-G.fly,u=clamp(tf/4,0,1),e=u*u*(3-2*u),s=clamp((u-.45)/.55,0,1),k=s*s*(3-2*s),a=Math.atan2(D[1],D[0])-1.5*(1-e),r=120-30*e,ox=cx+Math.cos(a)*r,oy=CY+Math.sin(a)*r,oh=75-25*e,fx=E[0]+D[0]*13,fy=E[1]+D[1]*13;camSet(ox+(fx-ox)*k,oy+(fy-oy)*k,oh+(1.7-oh)*k,cx+(E[0]-cx)*k,CY+(E[1]-CY)*k,1.5*k);C.F=H*(1.12+.08*k);C.cy=H*.5;return}
+ if(G.fly>0){const tf=8-G.fly,u=clamp(tf/4,0,1),e=u*u*(3-2*u),s=clamp((u-.45)/.55,0,1),k=s*s*(3-2*s),a=Math.atan2(D[1],D[0])-1.5*(1-e),r=180-75*e,ox=cx+Math.cos(a)*r,oy=CY+Math.sin(a)*r,oh=118-58*e,fx=E[0]+D[0]*13,fy=E[1]+D[1]*13;camSet(ox+(fx-ox)*k,oy+(fy-oy)*k,oh+(1.7-oh)*k,cx+(E[0]-cx)*k,CY+(E[1]-CY)*k,1.5*k);C.F=H*(1.12+.08*k);C.cy=H*.5;return}
  const crowd=(i,u)=>{const ws=SCN.walls.filter(w=>(w.rows||0)>=3).sort((p,q)=>q.rows-p.rows).slice(0,3),w=ws.length?ws[i%ws.length]:null;if(!w){camSet(cx,CY,14,cx,PH+20,6);return}const mx=(w.a[0]+w.b[0])/2,my=(w.a[1]+w.b[1])/2,nx=cx-mx,ny=CY-my,n=hyp(nx,ny)||1,ux=nx/n,uy=ny/n,tx=-uy,ty=ux,s=(i%2?1:-1),dp=w.rows*.85;camSet(mx+ux*9+tx*s*(10-u*5),my+uy*9+ty*s*(10-u*5),4+dp*.28,mx-ux*dp*.55+tx*s*(-4+u*3),my-uy*dp*.55+ty*s*(-4+u*3),1.3+dp*.34);F=1.25};
  if(P.tl==null){const tg=P.tg==null?1e9:P.tg;
   if(T<tg-.5){camSet(E[0]+D[0]*13,E[1]+D[1]*13,1.7,E[0],E[1],1.5);F=1.2}
@@ -2167,5 +2167,5 @@ try{if(window.USERIG)R3.rigLoad()}catch(e){}window.__t={get G(){return G},step,s
 OPT.tn=Object.assign({},TN0,OPT.tn||{});applyBtn();fit();load();go('menu');
 if('serviceWorker' in navigator&&/onrender\.com$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
-<div id="verTag" style="position:fixed;left:6px;bottom:4px;z-index:99;font:700 11px Arial,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:6px;pointer-events:none">גרסה 68</div></body>
+<div id="verTag" style="position:fixed;left:6px;bottom:4px;z-index:99;font:700 11px Arial,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:6px;pointer-events:none">גרסה 69</div></body>
 </html>
