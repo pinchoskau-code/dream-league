@@ -621,7 +621,15 @@ const AU={c:null,init(){if(window.speechSynthesis&&!this.sw){this.sw=1;try{speec
  thud(){if(!this.ok())return;this.tone('sine',110,48,.11,.55);this.noise(.08,.2,900)},
  whistle(k){if(!this.ok())return;const w=(t0,d)=>{this.tone('square',2750,2690,d,.07,t0);this.tone('sine',2750,2660,d,.24,t0);this.tone('sine',2985,2900,d,.14,t0);this.noise(d,.1,5200,t0)};w(0,k===1?.95:.3);if(k===2)w(.4,.36)},
  hymnStop(){const g=this.hg;if(g&&this.c){try{g.gain.cancelScheduledValues(this.c.currentTime);g.gain.setTargetAtTime(0,this.c.currentTime,.12);setTimeout(()=>{try{g.disconnect()}catch(e){}},700)}catch(e){}}this.hg=null},
- hymn(kind){if(!this.ok())return;this.hymnStop();const c=this.c,hg=this.hg=c.createGain();hg.gain.value=.36;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=kind==='cup'?2600:1900;lp.connect(hg);hg.connect(this.m);const hz=m=>440*Math.pow(2,(m-69)/12),t0=c.currentTime+.1,
+ hymnLg(){if(!this.ok())return;this.hymnStop();const c=this.c,hg=this.hg=c.createGain();hg.gain.value=.42;hg.connect(this.m);const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3400;lp.Q.value=.6;lp.connect(hg);const hz=m=>440*Math.pow(2,(m-69)/12),bt=60/130,t0=c.currentTime+.1,
+   note=(m,t,d,v,type,det,at)=>{const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=hz(m);if(det)o.detune.value=det;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+(at||.03));g.gain.setValueAtTime(v*.8,t+Math.max(.05,d-.1));g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(lp);o.start(t);o.stop(t+d+.05)},
+   nz=(t,f,q,v,d)=>{const s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();s.buffer=this.nb;fl.type='bandpass';fl.frequency.value=f;fl.Q.value=q;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(fl);fl.connect(g);g.connect(hg);s.start(t);s.stop(t+d+.03)},
+   kick=t=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.14);g.gain.setValueAtTime(.75,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(hg);o.start(t);o.stop(t+.22)};
+  const mel=[[74,.5],[79,1],[83,.5],[81,1],[79,1],[78,.5],[81,1],[86,.5],[83,1],[81,1],[79,.5],[83,.5],[88,1],[86,1],[83,1],[84,1],[83,.5],[81,.5],[86,2]],ch=[[43,55,59,62],[38,54,57,62],[40,55,59,64],[36,55,60,64]];
+  for(let rep=0;rep<2;rep++){const T0=t0+rep*16*bt;let t=T0;for(const[m,d]of mel){note(m,t,d*bt*.95,.2,'sawtooth',-5);note(m,t,d*bt*.95,.2,'sawtooth',6);note(m-12,t,d*bt*.95,.14,'square',0);if(rep)note(m+12,t,d*bt*.95,.07,'triangle',4);t+=d*bt}
+   ch.forEach((cd,i)=>{const tb=T0+i*4*bt;cd.forEach((m,j)=>{if(j)note(m,tb,4*bt*1.01,.1,'triangle',j*3,.08)});for(let k=0;k<8;k++)note(cd[0]-(k%2?0:12)+12,tb+k*bt/2,bt*.42,.3,'triangle',0,.01);for(let k=0;k<4;k++){kick(tb+k*bt);nz(tb+k*bt+bt/2,7500,1.2,.07,.06);if(k%2)nz(tb+k*bt,1700,.8,.22,.14)}})}
+  const tot=32*bt;hg.gain.setValueAtTime(.42,t0+tot-.5);hg.gain.linearRampToValueAtTime(.0001,t0+tot+.4)},
+ hymn(kind){if(kind==='lg')return this.hymnLg();if(!this.ok())return;this.hymnStop();const c=this.c,hg=this.hg=c.createGain();hg.gain.value=.36;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=kind==='cup'?2600:1900;lp.connect(hg);hg.connect(this.m);const hz=m=>440*Math.pow(2,(m-69)/12),t0=c.currentTime+.1,
    note=(m,t,d,v,type,det)=>{const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=hz(m);if(det)o.detune.value=det;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.06);g.gain.setValueAtTime(v*.85,t+Math.max(.08,d-.14));g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(lp);o.start(t);o.stop(t+d+.05)},
    S={lg:{bpm:104,ty:['triangle','square'],v:[.5,.1],mel:[[67,.5],[67,.5],[72,1],[76,1],[74,.5],[72,.5],[74,1],[67,1],[69,.5],[71,.5],[72,1],[76,1],[74,1],[72,2]],ch:[[48,55,64],[48,55,64],[43,55,62],[43,55,62],[41,53,60],[48,55,64],[43,55,62],[48,55,64]]},
       cup:{bpm:96,ty:['sawtooth','triangle'],v:[.3,.35],mel:[[74,.75],[74,.25],[78,1],[81,1.5],[78,.5],[79,1],[76,1],[81,2],[83,1],[81,.5],[79,.5],[78,1],[76,1],[74,3]],ch:[[50,57,66],[50,57,66],[55,59,67],[57,61,69],[55,59,67],[50,57,66],[57,61,64],[50,57,66]]},
@@ -900,8 +908,8 @@ function walkStep(dt){G.wt+=dt;const P=G.pre,T=G.wt,L=PH-9,b=G.ball,rf=G.refs[0]
  if(P.tg!=null&&!P.s.toss){b.x=rf.x+rf.dx*.3;b.y=rf.y+rf.dy*.3;b.z=.9;b.vx=b.vy=0;rf.car=1}
  if(P.tl==null){if(done||T>11.5){if(!done)for(const o of G.walk){const w=o.wk,f=w.wp[w.wp.length-1];o.x=f[0];o.y=f[1];o.vx=o.vy=0;o.dx=0;o.dy=1;w.k=w.wp.length;w.hold=0}if(P.tg==null)P.tg=T-6;rf.carU=1;P.tl=T;for(const o of G.walk){o.wk.ia='';o.wk.it=30;o.wv=o.clp=o.hp=0}if(R3.ok)R3.plinth(0,0,0);AU.hymn('lg');cwSet(0,'sing',5);cwSet(1,'sing',5)}return}
  const v=T-P.tl,S=P.s,cx=PW/2;
- if(v>=4.4&&!S.sh){S.sh=1;P.sh=1;AU.hymnStop();cwSet(0,'clap',6);for(const o of G.walk)if(!o.wk.ref&&o.team===1-hm){o.wk.tx=o.x+hs*30;o.wk.ty=L+.95}}
- if(v>=6.5)P.coach=1;if(v>=8.2&&!S.co){S.co=1;P.sh=0}
+ if(v>=4.4&&!S.sh){S.sh=1;P.sh=1;cwSet(0,'clap',6);for(const o of G.walk)if(!o.wk.ref&&o.team===1-hm){o.wk.tx=o.x+hs*30;o.wk.ty=L+.95}}
+ if(v>=6.5)P.coach=1;if(v>=8.2&&!S.co){S.co=1;P.sh=0;AU.hymnStop()}
  if(v>=9.6&&!S.toss){S.toss=1;P.coach=0;for(const o of G.walk)o.shT=null;kickoff(0);G.state='walk';$('#match').classList.add('intro');rf.car=0;const[,a1,a2]=G.refs,ty=CY-5;rf.x=cx;rf.y=ty;rf.dx=0;rf.dy=-1;a1.x=cx-1.5;a1.y=ty;a2.x=cx+1.5;a2.y=ty;a1.dx=a2.dx=0;a1.dy=a2.dy=-1;P.cp=[0,1].map(k=>{const T2=G.teams[k],c=T2.pl.find(p=>p.cap&&!p.out&&b.owner!==p&&!p.gk)||T2.pl.find(p=>!p.out&&!p.gk&&b.owner!==p);c.x=cx+(T2.side>0?-3:3);c.y=ty-.9;c.vx=c.vy=0;return c})}
  if(S.toss&&!S.var){for(const c of P.cp){const sd=G.teams[c.team].side>0?-1:1,tx=cx+sd*.42;moveTo(c,tx,CY-5.9,.3,dt);c.shT=null;if(Math.abs(c.x-tx)<.4){c.dx=-sd;c.dy=0;c.shT=shMid(P.cp[0],P.cp[1])}}G.refs.forEach(o=>moveTo(o,o.x,o.y,0,dt))}
  if(v>=11.5&&!S.var){S.var=1;for(const c of P.cp)c.shT=null;kickoff(0);G.state='walk';$('#match').classList.add('intro');$('#var').style.display='flex'}
@@ -2167,5 +2175,5 @@ try{if(window.USERIG)R3.rigLoad()}catch(e){}window.__t={get G(){return G},step,s
 OPT.tn=Object.assign({},TN0,OPT.tn||{});applyBtn();fit();load();go('menu');
 if('serviceWorker' in navigator&&/onrender\.com$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
-<div id="verTag" style="position:fixed;left:6px;bottom:4px;z-index:99;font:700 11px Arial,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:6px;pointer-events:none">גרסה 69</div></body>
+<div id="verTag" style="position:fixed;left:6px;bottom:4px;z-index:99;font:700 11px Arial,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:6px;pointer-events:none">גרסה 70</div></body>
 </html>
