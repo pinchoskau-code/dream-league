@@ -434,7 +434,7 @@ const ARCH={'בלומפילד':{round:[6,1,'#f1f3f5',null],shell:'custom',rows:[
  'דוחא':{m:[0,1.1,.6,1.1],rows:[0,20,18,20],roof:[0,0,0,0],t2:[0,0,0,0],corner:'open',endWall:3.2,seat:'#c96e7b',roofCol:'#cf2a30',ext:'#d6d0c2',custom:'doha',occK:.5,noTun:1,door:{x:19.5,y:-7.6,d:[0,1]},cham:{w:2,k:.86,sg:1},hol:{3:6},noEndL:1,noL:1,lh:34},
  'העירוני קרית שמונה':{m:[1,1,0,0],rows:[16,14,0,0],roof:[0,0,0,0],t2:[0,0,0,0],corner:'open',seat:'#2f62c4',roofCol:'#f1f2f0',ext:'#8aa3b6',custom:'kshmona',noEndL:1,noL:1,lh:36,hol:{1:4},wx:{0:[42,100]},door:{x:71,y:76.4,d:[0,-1]}},
  'נס ציונה':{m:[1,0,0,0],rows:[35,0,0,0],roof:[0,0,0,0],t2:[0,0,0,0],corner:'open',seat:'#4f8fd9',roofCol:'#f1f2f0',ext:'#b7aa94',custom:'nessz',noEndL:1,noL:1,lh:38,hol:{0:28},wx:{0:[-2,107]},up:{w:0,r0:13,r1:10,h:9.5,rh:.8,hw:21},door:{x:52.5,y:76.4,d:[0,-1]}},
- 'העירוני הרצליה':{m:[1,1,1,1],rows:[26,12,10,10],roof:[0,0,0,0],t2:[0,0,0,0],corner:'open',seat:'#7aa7d8',roofCol:'#c9c5b8',ext:'#b9b2a2',custom:'hrz',noEndL:1,noL:1,lh:40,hol:{0:18,2:5},up:{w:0,r0:12,r1:10,h:8.7,rh:.6,hw:70},door:{x:52.5,y:76.4,d:[0,-1]}},
+ 'העירוני הרצליה':{m:[1,1,1,1],rows:[26,12,10,10],roof:[0,0,0,0],t2:[0,0,0,0],corner:'open',seat:'#7aa7d8',roofCol:'#c9c5b8',ext:'#b9b2a2',custom:'hrz',noEndL:1,noL:1,lh:40,hol:{0:18,2:5},up:{w:0,r0:12,r1:10,h:8.7,rh:.6,hw:61.5},door:{x:52.5,y:76.4,d:[0,-1]}},
  'המושבה':{m:[1.1,1.1,0,0],rows:[24,24,0,0],roof:[0,0,0,0],t2:[0,0,0,0],corner:'open',seat:'#2f62c4',roofCol:'#c9cdd1',ext:'#d8cdb6',custom:'petah',noEndL:1,noL:1,lh:26},
  'אצטדיון רמת גן':{m:[1.7,.5,.5,.5],rows:[34,16,16,16],roof:[0,0,0,0],t2:[1,0,0,0],corner:'bowl',shell:'custom',bow:[5,7,6,6],track:'#b65a43',seat:'#9cc3e6',roofCol:'#c9ccd0',ext:'#cfc8b6',custom:'ramatgan',noL:1,hollow:19},
  'שכונת התקווה':{m:[0,1,0,1],rows:[0,14,0,10],noTun:1,skipW:{2:1},door:{x:117,y:60},roof:[0,0,0,0],t2:[0,0,0,0],corner:'open',endWall:3,seat:'#39435a',roofCol:'#dddddd',ext:'#b4b6b6',custom:'hatikva',occK:.32,awayK:3},
@@ -2244,7 +2244,7 @@ const R3={ok:false,
    bx(g,white,6,.14,2.4,cx,2.95,PH+6.85);for(const s of[-1,1]){const x0=cx+s*12-4.3;grid(g,1,8,(u,v)=>{const a=v*2;return[x0+u*8.6,1.9*Math.sin(a)+.1,PH+4.5+1.9*Math.cos(a)]},L2('#2f66c4'));bx(g,L('#d9cdb4'),3,1.7,1.6,cx+s*21,.85,PH+5.4)}
    /* gables with the round opening and the arch */
    for(const s of[-1,1]){const xe=s<0?X0-.16:X1+.16,v=[],P=(o,h)=>{v.push(xe,h,-Y(o));return v.length/3-1},a=P(W0-.2,0),b=P(W0-.2,1.3),c=P(W0+8.5,H10),d=P(oU,H10),e=P(oU,hU+.3),f=P(oT,hT+1),q=P(oT,hT-3.2),h=P(oB,hUn-.2),i=P(oB,0);mesh(g,v,null,[a,b,c,a,c,d,a,d,i,d,e,h,d,h,i,e,f,h,f,q,h],L2('#b9b2a2'));
-    const xo=xe+s*.06,ry=s*PI/2;disc(g,1.35,xo,7.4,Y(oB-2.6),ry);disc(g,1.3,xo,2.6,Y(oB-2.6),ry);bx(g,dark,.06,2.6,2.6,xo,1.3,Y(oB-2.6));disc(g,1.1,xo,2.4,Y(W0+6),ry);bx(g,dark,.06,2.4,2.2,xo,1.2,Y(W0+6));bx(g,concD,.5,.5,oT-oB+.4,xe,hT-1.4,Y((oT+oB)/2)).rotation.x=-Math.atan2(hT-3.2-hUn,oT-oB)}
+    const xo=xe+s*.06,ry=s*PI/2;disc(g,1.35,xo,7.4,Y(oB-2.6),ry);disc(g,1.3,xo,2.6,Y(oB-2.6),ry);bx(g,dark,.06,2.6,2.6,xo,1.3,Y(oB-2.6));disc(g,1.1,xo,2.4,Y(W0+6),ry);bx(g,dark,.06,2.4,2.2,xo,1.2,Y(W0+6));bx(g,concL,.6,.5,oT-oU+1,xe,(hU+hT)/2+1.1,Y((oT+oU)/2)).rotation.x=Math.atan2(hT-hU,oT-oU);bx(g,concL,.6,.4,8.9,xe,H10/2+1.05,Y(W0+4.2)).rotation.x=Math.atan2(H10-1.3,8.7);bx(g,concL,.9,2.6,1.1,xe,hT+1.9,Y(oT-.4));bx(g,concL,.9,1.4,1.1,xe,hT+.9,Y(oT-1.6));bx(g,conc,.5,hUn,.6,xe,hUn/2,Y(oB));bx(g,conc,.5,H10,.5,xe,H10/2,Y(oU))}
    /* street facade: colonnade, band of round openings with a bar across, raking beams, parapet with the stub pillars */
    const yb=Y(oB),yc=yb+3.6,yt=Y(oT),BAY=5.6,BX=[];for(let x=X0+BAY/2;x<X1;x+=BAY)BX.push(x);
    bx(g,conc,LEN,hUn,.3,cx,hUn/2,yb+.12);inst(g,me.box,concL,BX,(z,o)=>{o.position.set(z-BAY/2,2.15,-yc);o.scale.set(.8,4.3,.8)});bx(g,concL,.8,4.3,.8,X1-.4,2.15,yc);
@@ -2710,5 +2710,5 @@ try{if(window.USERIG)R3.rigLoad()}catch(e){}window.__t={get G(){return G},step,s
 OPT.tn=Object.assign({},TN0,OPT.tn||{});applyBtn();fit();load();go('menu');
 if('serviceWorker' in navigator&&/onrender\.com$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
-<div id="verTag" style="position:fixed;left:6px;bottom:4px;z-index:99;font:700 11px Arial,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:6px;pointer-events:none">גרסה 83 · הרצליה</div></body>
+<div id="verTag" style="position:fixed;left:6px;bottom:4px;z-index:99;font:700 11px Arial,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:6px;pointer-events:none">גרסה 84 · הרצליה</div></body>
 </html>
