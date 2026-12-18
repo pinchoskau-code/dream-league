@@ -425,7 +425,7 @@ function endSeason(){const L=myLg();S.fx.map((q,l)=>l).forEach(l=>S.fx[l].forEac
   Object.keys(S.sq).forEach(id=>{if(id!==S.team)S.sq[id].forEach(p=>p.r=clamp(p.r+(R()*3|0)-1,40,92))});
   S.season++;newSeason();if(S.euPend){delete S.euPend;startEuro()}save();return{msg,prize,champ:TEAMS[t0[0]].name,done:ob.filter(o=>o[1]).length}}
 const STD={mta:['בלומפילד',29400,.95],hta:['בלומפילד',29400,.85],hbs:['טרנר',16126,.85],bjr:['טדי',31733,.9],mhf:['סמי עופר',30950,.95],mnt:['אצטדיון נתניה',13610,.5],bsk:['דוחא',8500,.45],hhf:['סמי עופר',30950,.35],mpt:['המושבה',11500,.3],hjr:['טדי',31733,.35],hrg:['אצטדיון רמת גן',7000,.25],hks:['העירוני קרית שמונה',5300,.25],hpt:['המושבה',11500,.4],tib:['גרין',5200,.25],
- bny:['שכונת התקווה',2700,.35],hkf:['לויטה',5800,.3],hsh:['שכונת התקווה',2700,.15],hak:['העירוני עכו',5000,.15],haf:['עפולה עילית',3000,.15],hrl:['הברפלד',6000,.2],hrn:['אצטדיון רמת גן',7000,.15],kqs:['העירוני בת ים',2800,.2],asd:['הי"א',7800,.3],kym:['העירוני עכו',5000,.1],anz:['עילוט',4932,.2],brn:['גרין',5200,.2],mhz:['העירוני הרצליה',8100,.15],mjf:['נס ציונה',3500,.45],mkg:['העירוני קרית גת',3500,.12],mod:['העירוני בת ים',2800,.1]};
+ bny:['שכונת התקווה',2700,.35],hkf:['לויטה',5800,.3],hsh:['שכונת התקווה',2700,.15],hak:['העירוני עכו',5000,.15],haf:['עפולה עילית',3000,.15],hrl:['הברפלד',6000,.2],hrn:['העירוני הרצליה',8100,.25],kqs:['העירוני בת ים',2800,.2],asd:['הי"א',7800,.3],kym:['העירוני עכו',5000,.1],anz:['עילוט',4932,.2],brn:['גרין',5200,.2],mhz:['העירוני הרצליה',8100,.3],mjf:['נס ציונה',3500,.45],mkg:['העירוני קרית גת',3500,.12],mod:['העירוני בת ים',2800,.1]};
 const ARCH={'בלומפילד':{round:[6,1,'#f1f3f5',null],shell:'custom',rows:[18,20,16,16],m:[1.05,1.15,.85,.85],roof:[0,0,0,0],t2:[1,1,1,1],corner:'bowl',seat:'#3d3b94',roofCol:'#f3f5f7',ext:'#c9c9c4',custom:'bloomfield',bow:[7,7,5,5],noEndL:1,lh:19.6},
  'סמי עופר':{round:[4,.9,'#c9a94e','#d6b65c'],shell:'custom',rows:[20,20,18,18],m:[1,1,1,1],roof:[1,1,1,1],t2:[1,1,1,1],corner:'bowl',seat:'#27539f',roofCol:'#d9cfae',ext:'#5a6470',custom:'sammy',lh:17.2},
  'טרנר':{m:[1,1,1,1],rows:[20,20,20,20],roof:[1,1,1,1],t2:[0,0,0,0],corner:'custom',seat:'#c5303a',roofCol:'#b4b4ae',ext:'#a7a49d',custom:'turner'},
@@ -434,6 +434,7 @@ const ARCH={'בלומפילד':{round:[6,1,'#f1f3f5',null],shell:'custom',rows:[
  'דוחא':{m:[0,1.1,.6,1.1],rows:[0,20,18,20],roof:[0,0,0,0],t2:[0,0,0,0],corner:'open',endWall:3.2,seat:'#c96e7b',roofCol:'#cf2a30',ext:'#d6d0c2',custom:'doha',occK:.5,noTun:1,door:{x:19.5,y:-7.6,d:[0,1]},cham:{w:2,k:.86,sg:1},hol:{3:6},noEndL:1,noL:1,lh:34},
  'העירוני קרית שמונה':{m:[1,1,0,0],rows:[16,14,0,0],roof:[0,0,0,0],t2:[0,0,0,0],corner:'open',seat:'#2f62c4',roofCol:'#f1f2f0',ext:'#8aa3b6',custom:'kshmona',noEndL:1,noL:1,lh:36,hol:{1:4},wx:{0:[42,100]},door:{x:71,y:76.4,d:[0,-1]}},
  'נס ציונה':{m:[1,0,0,0],rows:[35,0,0,0],roof:[0,0,0,0],t2:[0,0,0,0],corner:'open',seat:'#4f8fd9',roofCol:'#f1f2f0',ext:'#b7aa94',custom:'nessz',noEndL:1,noL:1,lh:38,hol:{0:28},wx:{0:[-2,107]},up:{w:0,r0:13,r1:10,h:9.5,rh:.8,hw:21},door:{x:52.5,y:76.4,d:[0,-1]}},
+ 'העירוני הרצליה':{m:[1,1,1,1],rows:[26,12,10,10],roof:[0,0,0,0],t2:[0,0,0,0],corner:'open',seat:'#7aa7d8',roofCol:'#c9c5b8',ext:'#b9b2a2',custom:'hrz',noEndL:1,noL:1,lh:40,hol:{0:18,2:5},up:{w:0,r0:12,r1:10,h:8.7,rh:.6,hw:70},door:{x:52.5,y:76.4,d:[0,-1]}},
  'המושבה':{m:[1.1,1.1,0,0],rows:[24,24,0,0],roof:[0,0,0,0],t2:[0,0,0,0],corner:'open',seat:'#2f62c4',roofCol:'#c9cdd1',ext:'#d8cdb6',custom:'petah',noEndL:1,noL:1,lh:26},
  'אצטדיון רמת גן':{m:[1.7,.5,.5,.5],rows:[34,16,16,16],roof:[0,0,0,0],t2:[1,0,0,0],corner:'bowl',shell:'custom',bow:[5,7,6,6],track:'#b65a43',seat:'#9cc3e6',roofCol:'#c9ccd0',ext:'#cfc8b6',custom:'ramatgan',noL:1,hollow:19},
  'שכונת התקווה':{m:[0,1,0,1],rows:[0,14,0,10],noTun:1,skipW:{2:1},door:{x:117,y:60},roof:[0,0,0,0],t2:[0,0,0,0],corner:'open',endWall:3,seat:'#39435a',roofCol:'#dddddd',ext:'#b4b6b6',custom:'hatikva',occK:.32,awayK:3},
@@ -446,6 +447,7 @@ const CITY={'בלומפילד':{g:'#77756d',n:0,h:[9,24],sz:[12,26],tr:1,col:['#
  'דוחא':{g:'#a39b86',n:0,h:[5,12],sz:[10,16],tr:1,col:['#e9e2d2'],grid:4000},
  'העירוני קרית שמונה':{g:'#9a9a7c',n:0,h:[5,12],sz:[10,16],tr:1,col:['#e9e2d2'],grid:4000},
  'נס ציונה':{g:'#9c9668',n:0,h:[5,12],sz:[10,16],tr:1,col:['#e9e2d2'],grid:4000},
+ 'העירוני הרצליה':{g:'#8f927a',n:0,h:[5,12],sz:[10,16],tr:1,col:['#e9e2d2'],grid:4000},
  'המושבה':{g:'#8f8a78',n:0,h:[8,46],sz:[16,34],tr:1,col:['#e3d9c8'],grid:4000},
  'אצטדיון רמת גן':{g:'#9a927c',n:0,h:[6,55],sz:[14,36],tr:1,col:['#d9dde2'],grid:4000},
  'שכונת התקווה':{g:'#55585a',n:230,h:[6,14],sz:[9,17],tr:70,col:['#efece4','#e7decd','#f5f2ec','#dcae92','#dad3c5'],grid:46,hw:1,pad:22},
@@ -2215,6 +2217,116 @@ const R3={ok:false,
   if(ax>20.6)return null;const rw=i-13,v=rw/21;if(ax>8&&ax<10.5)return null;if(rw<6&&ax<2.5)return null;if(rw>=18&&ax<5.2)return null;
   if(ax<=8){const rf=6.6*(.88-v)/.38;if(v<.5?ax<6.6:ax<rf)return OR;if(v>.44&&v<.94&&ax>=Math.min(6.6,rf)&&ax<rf+2.5&&ax<7.7)return BL;return BG}
   const dx=Math.abs(ax-15.6);if(v>.26&&v<.66&&dx<(v<.46?(v-.26)/.2*3.5:3.5))return OR;if(v>=.7&&v<.86&&dx<4.4-(v-.7)*6)return BL;return BG},
+ hrz(sc){const T=THREE,me=this,L=(c,o)=>new T.MeshLambertMaterial(Object.assign({color:c},o||{})),L2=(c,o)=>new T.MeshLambertMaterial(Object.assign({color:c,side:T.DoubleSide},o||{})),Bm=c=>new T.MeshBasicMaterial({color:c}),rr=rng(5177),O=new T.Object3D(),V=(x,h,y)=>new T.Vector3(x,h,-y),cx=PW/2,PI=Math.PI,
+   grp=(a,b)=>{const g=new T.Group();sc.add(g);if(a)me.walls.push([{a,b},g]);return g},
+   bx=(g,mat,sx,sy,sz,x,h,y,ry)=>{const m=new T.Mesh(me.box,mat);m.scale.set(sx,sy,sz);m.position.set(x,h,-y);if(ry)m.rotation.y=ry;g.add(m);return m},
+   inst=(g,geo,mat,list,fn)=>{const im=new T.InstancedMesh(geo,mat,Math.max(1,list.length)),c=new T.Color();list.forEach((z,i)=>{O.position.set(0,0,0);O.rotation.set(0,0,0);O.scale.set(1,1,1);const cc=fn(z,O);O.updateMatrix();im.setMatrixAt(i,O.matrix);if(cc){c.set(cc);im.setColorAt(i,c)}});im.count=list.length;im.frustumCulled=false;g.add(im);return im},
+   bars=(g,mat,list,th,wd)=>inst(g,me.box,mat,list,(z,o)=>{const a=V(z[0],z[1],z[2]),b=V(z[3],z[4],z[5]),t=z[6]||th;o.position.copy(a).add(b).multiplyScalar(.5);o.lookAt(b);o.scale.set(wd||t,t,a.distanceTo(b)+t*.5)}),
+   mesh=(g,v,uv,ix,mat)=>{const ge=new T.BufferGeometry();ge.setAttribute('position',new T.Float32BufferAttribute(v,3));if(uv)ge.setAttribute('uv',new T.Float32BufferAttribute(uv,2));ge.setIndex(ix);ge.computeVertexNormals();const m=new T.Mesh(ge,mat);g.add(m);return m},
+   grid=(g,NU,NV,fn,mat)=>{const v=[],uv=[],ix=[];for(let i=0;i<=NU;i++)for(let j=0;j<=NV;j++){const p=fn(i/NU,j/NV);v.push(p[0],p[1],-p[2]);uv.push(i/NU,j/NV)}for(let i=0;i<NU;i++)for(let j=0;j<NV;j++){const a=i*(NV+1)+j,b=a+NV+1;ix.push(a,b,a+1,b,b+1,a+1)}return mesh(g,v,uv,ix,mat)},
+   cyl=(g,mat,r,h,x,hh,y,seg,r2)=>{const m=new T.Mesh(new T.CylinderGeometry(r2||r,r,h,seg||14),mat);m.position.set(x,hh,-y);g.add(m);return m},
+   txt=(s,w,h,fg,bg,font,s2)=>me.tex(w,h,x=>{if(bg){x.fillStyle=bg;x.fillRect(0,0,w,h)}x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';x.direction='rtl';x.font=font;x.fillText(s,w/2,s2?h*.34:h/2+3);if(s2){x.font=font.replace(/\d+px/,m=>Math.round(parseInt(m)*.62)+'px');x.fillText(s2,w/2,h*.76)}}),
+   pl=(g,tex,w,h,x,hh,y,ry,tr)=>{const p=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial(tr?{map:tex,transparent:true,alphaTest:.35}:{map:tex}));p.position.set(x,hh,-y);if(ry)p.rotation.y=ry;g.add(p);return p},
+   W0=42,RD=.85,RH=.52,H10=1.3+10*RH,hU=8.7,RHU=.6,oU=W0+12*RD,oB=W0+18*RD,oT=W0+26*RD,hT=hU+14*RHU,hUn=hU+6*RHU-1.1,Y=o=>CY+o,X0=-9,X1=PW+9,LEN=X1-X0,gF=grp(),g=grp([X0,PH+8],[X1,PH+8]),gS=grp([X0,-8],[X1,-8]),gE=grp([X1,-8],[X1,PH+8]),gW=grp([X0,-8],[X0,PH+8]),
+   conc=L('#b9b2a2'),concD=L('#9a9485'),concL=L('#cbc5b6'),white=L('#f1f0eb'),dark=L('#1c2024'),red=L('#c9302c'),blueD=L('#2447a8'),green=L('#2c8a4c'),asp=L('#44474b'),brick=L('#a8574a'),turf=L('#3f9048'),fence=L('#aab0b6',{transparent:true,opacity:.3}),
+   hT2=me.tex(128,128,x=>{x.fillStyle='#ffffff';x.fillRect(0,0,128,128);for(let fl=0;fl<4;fl++)for(let c=0;c<3;c++){x.fillStyle='#4a5866';x.fillRect(c*42+9,fl*32+9,14,14)}}),hM=L('#ffffff',{map:hT2}),
+   disc=(gg,r,x,h,y,ry,c)=>{const m=new T.Mesh(new T.CircleGeometry(r,22),L2(c||'#22262a'));m.position.set(x,h,-y);m.rotation.y=ry;gg.add(m);return m};
+  /* ===== main stand (real west, Yosef Navon St.; game north): two tiers, press and VIP block, cantilevered back over the colonnade ===== */
+  {bx(g,concL,LEN,hU-H10,.2,cx,(hU+H10)/2,Y(oU-.08));
+   bars(g,L('#e6e8ea'),[[X0,hU+1,Y(oU+.15),X1,hU+1,Y(oU+.15),.07],[X0,hU+.55,Y(oU+.15),X1,hU+.55,Y(oU+.15),.05],[X0,H10+1,Y(W0+8.55),cx-3.2,H10+1,Y(W0+8.55),.07],[cx+3.2,H10+1,Y(W0+8.55),X1,H10+1,Y(W0+8.55),.07]],.07);
+   for(const k of[-40.7,-20.2,20.2,40.7,0])bx(g,dark,2.6,1.9,.12,cx+k,H10+.95,Y(oU-.2));
+   const pf=Y(W0+17),pb=14,hr=hU+7*RHU;
+   bx(g,conc,30,7.6,5.2,cx,pb+3.8,pf+2.6);bx(g,concD,31.4,.6,7.6,cx,pb+7.7,pf+2.2);
+   bx(g,concD,30.4,1,.5,cx,pb+.5,pf-.1);bx(g,L('#dfe3dc'),29.6,2.1,.2,cx,pb+2.05,pf-.05);bx(g,L('#b4d3c6'),29.6,.45,.24,cx,pb+1.25,pf-.06);bx(g,concD,30.4,.9,.5,cx,pb+3.55,pf-.1);bx(g,L('#27333f'),29,1.9,.2,cx,pb+5.1,pf-.02);bx(g,concD,30.4,.9,.5,cx,pb+6.6,pf-.1);
+   const MU=[];for(let x=cx-14.5;x<=cx+14.6;x+=2.9)MU.push(x);inst(g,me.box,L('#e9e9e4'),MU,(z,o)=>{o.position.set(z,pb+5.1,-(pf-.14));o.scale.set(.14,1.9,.1)});inst(g,me.box,concD,[-14,-7,0,7,14],(z,o)=>{o.position.set(cx+z,(pb+hr)/2,-(pf-.2));o.scale.set(.5,pb-hr+.1,.5)});
+   for(const s of[-1,1])bx(g,concD,.4,pb-hr+2,5.4,cx+s*15.2,(pb+hr)/2+.6,pf+2.6);
+   /* blue barrel dugouts beside the tunnel */
+   bx(g,white,6,.14,2.4,cx,2.95,PH+6.85);for(const s of[-1,1]){const x0=cx+s*12-4.3;grid(g,1,8,(u,v)=>{const a=v*2;return[x0+u*8.6,1.9*Math.sin(a)+.1,PH+4.5+1.9*Math.cos(a)]},L2('#2f66c4'));bx(g,L('#d9cdb4'),3,1.7,1.6,cx+s*21,.85,PH+5.4)}
+   /* gables with the round opening and the arch */
+   for(const s of[-1,1]){const xe=s<0?X0-.16:X1+.16,v=[],P=(o,h)=>{v.push(xe,h,-Y(o));return v.length/3-1},a=P(W0-.2,0),b=P(W0-.2,1.3),c=P(W0+8.5,H10),d=P(oU,H10),e=P(oU,hU+.3),f=P(oT,hT+1),q=P(oT,hT-3.2),h=P(oB,hUn-.2),i=P(oB,0);mesh(g,v,null,[a,b,c,a,c,d,a,d,i,d,e,h,d,h,i,e,f,h,f,q,h],L2('#b9b2a2'));
+    const xo=xe+s*.06,ry=s*PI/2;disc(g,1.35,xo,7.4,Y(oB-2.6),ry);disc(g,1.3,xo,2.6,Y(oB-2.6),ry);bx(g,dark,.06,2.6,2.6,xo,1.3,Y(oB-2.6));disc(g,1.1,xo,2.4,Y(W0+6),ry);bx(g,dark,.06,2.4,2.2,xo,1.2,Y(W0+6));bx(g,concD,.5,.5,oT-oB+.4,xe,hT-1.4,Y((oT+oB)/2)).rotation.x=-Math.atan2(hT-3.2-hUn,oT-oB)}
+   /* street facade: colonnade, band of round openings with a bar across, raking beams, parapet with the stub pillars */
+   const yb=Y(oB),yc=yb+3.6,yt=Y(oT),BAY=5.6,BX=[];for(let x=X0+BAY/2;x<X1;x+=BAY)BX.push(x);
+   bx(g,conc,LEN,hUn,.3,cx,hUn/2,yb+.12);inst(g,me.box,concL,BX,(z,o)=>{o.position.set(z-BAY/2,2.15,-yc);o.scale.set(.8,4.3,.8)});bx(g,concL,.8,4.3,.8,X1-.4,2.15,yc);
+   const cT=me.tex(256,208,x=>{x.fillStyle='#b9b2a2';x.fillRect(0,0,256,208);x.globalCompositeOperation='destination-out';x.beginPath();x.arc(128,104,72,0,7);x.fill();x.globalCompositeOperation='source-over';x.fillStyle='#aaa393';x.fillRect(52,93,152,22);x.strokeStyle='#8f897a';x.lineWidth=6;x.beginPath();x.arc(128,104,75,0,7);x.stroke();x.fillStyle='rgba(60,55,45,.3)';x.fillRect(0,0,3,208)}),cm=new T.MeshLambertMaterial({map:cT,alphaTest:.5,side:T.DoubleSide}),PN=[];
+   for(const x of BX)PN.push([x,yc+.38],[x,yc-.38]);inst(g,new T.PlaneGeometry(BAY,4.4),cm,PN,(z,o)=>{o.position.set(z[0],6.55,-z[1])});bx(g,concL,LEN,.38,1,cx,4.4,yc);bx(g,concL,LEN,.38,1,cx,8.75,yc);bx(g,L('#2a2d30'),LEN,4,.1,cx,6.5,yb+.3);
+   bars(g,conc,BX.map(x=>[x-BAY/2,8.9,yc,x-BAY/2,hT-1.3,yt+.1,.7]),.7,.55);bars(g,concD,BX.map(x=>[x-BAY/2,hUn-.3,yb,x-BAY/2,hT-3,yt,.5]),.5,.4);
+   bx(g,concD,LEN,1.5,.5,cx,hT-1.7,yt+.2);bx(g,conc,LEN,1.5,.4,cx,hT+.3,yt+.15);inst(g,me.box,concL,BX,(z,o)=>{o.position.set(z-BAY/2,hT+1.5,-(yt-.15));o.scale.set(.8,1.7,1)});
+   /* central block over the entrance with the window strip and the stadium name */
+   const xc=cx-2,tan=L('#bdb39d'),yf=yt+6.5;bx(g,tan,28,6.6,8,xc,16.3,yt+2.5);bx(g,concD,28.6,.5,8.6,xc,19.8,yt+2.5);bx(g,concD,28,.5,6.4,xc,12.75,yt+3.3);
+   const wT=me.tex(256,128,x=>{x.fillStyle='#eceae2';x.fillRect(0,0,256,128);for(let c=0;c<4;c++)for(let r=0;r<2;r++){x.fillStyle='#31465c';x.fillRect(c*64+5,r*64+5,54,54);x.fillStyle='rgba(255,255,255,.14)';x.fillRect(c*64+5,r*64+5,54,16)}});
+   for(const k of[-8.6,0,8.6])pl(g,wT,7.4,2.9,xc+k,15.4,yf+.02,PI);pl(g,txt('אצטדיון עירוני הרצליה',1024,112,'#5c5546',null,'900 86px Arial,sans-serif'),17,1.86,xc-1,18.4,yf+.03,PI,1);bx(g,blueD,1.2,1.4,.12,xc+12.4,18.3,yf);
+   bars(g,L('#8d9399'),[[xc-14,20.9,yf,xc+14,20.9,yf,.06],[xc-14,20.5,yf,xc+14,20.5,yf,.04]],.06);
+   for(const k of[-13.4,-4.6,4.6,13.4]){bx(g,concL,.9,12.6,.9,xc+k,6.3,yf-.5);bars(g,conc,[[xc+k,9,yf-.5,xc+k,12.6,yt+1.5,.7]],.7,.6)}bx(g,concD,28,.45,5.6,xc,8.8,yt+3.6);
+   const AR2=[];for(const k of[-9,0,9])AR2.push(k);for(const k of AR2){bx(g,dark,3.4,2.4,.1,xc+k,1.2,yb+.34);disc(g,1.7,xc+k,2.4,yb+.36,PI)}
+   /* the tall tiled tower: square plan turned 45°, sloping top, glass-brick strips and round grilles */
+   {const tx=xc+19.5,ty=yt+5.2,s=6.4,d=s/Math.SQRT2,C=[[0,d,36],[d,0,32],[0,-d,27.5],[-d,0,32]],v=[],uv=[],ix=[];
+    for(let k=0;k<4;k++){const a=C[k],b=C[(k+1)%4],n=v.length/3;v.push(tx+a[0],0,-(ty+a[1]),tx+b[0],0,-(ty+b[1]),tx+b[0],b[2],-(ty+b[1]),tx+a[0],a[2],-(ty+a[1]));uv.push(0,0,1,0,1,b[2]/8,0,a[2]/8);ix.push(n,n+1,n+2,n,n+2,n+3)}
+    {const n=v.length/3;for(const a of C){v.push(tx+a[0],a[2],-(ty+a[1]));uv.push(.5,.5)}ix.push(n,n+1,n+2,n,n+2,n+3)}
+    const tT=me.tex(128,128,x=>{const r2=rng(77),C2=['#5f7896','#6c86a3','#566e8c','#7a92ad','#4f6684'];for(let i=0;i<8;i++)for(let j=0;j<8;j++){x.fillStyle=C2[(r2()*5)|0];x.fillRect(i*16,j*16,15.4,15.4)}});tT.wrapS=tT.wrapT=T.RepeatWrapping;mesh(g,v,uv,ix,L2('#ffffff',{map:tT}));
+    bx(g,blueD,s+.16,4.8,s+.16,tx,2.4,ty,PI/4);const gbT=me.tex(64,256,x=>{x.fillStyle='#d9d3bf';x.fillRect(0,0,64,256);x.strokeStyle='rgba(120,112,90,.6)';x.lineWidth=1;for(let i=0;i<=8;i++){x.beginPath();x.moveTo(i*8,0);x.lineTo(i*8,256);x.stroke()}for(let j=0;j<=32;j++){x.beginPath();x.moveTo(0,j*8);x.lineTo(64,j*8);x.stroke()}}),gb=L('#ffffff',{map:gbT});
+    for(const sx of[-1,1]){const k=.7071,ry=Math.atan2(sx*k,-k);bx(g,gb,2.3,21.5,.14,tx+sx*k*(s/2+.05),4.8+10.75,ty+k*(s/2+.05),ry);bx(g,L('#33475f'),2.7,.4,.2,tx+sx*k*(s/2+.06),26.5,ty+k*(s/2+.06),ry);disc(g,1.45,tx+sx*k*(s/2+.08),29.6,ty+k*(s/2+.08),ry,'#b9b3a3')}}}
+  /* ===== east stand (game south): one long tier, vomitory with green doors, kiosks and trees behind ===== */
+  {const yB=-8-12*RD,hS=1.3+12*RH;bx(gS,conc,LEN,1.2,.4,cx,hS+.5,yB-.2);bx(gS,fence,LEN,2.4,.05,cx,hS+2.2,yB-.3);const FP=[];for(let x=X0;x<=X1;x+=3)FP.push(x);inst(gS,me.box,L('#c9ccd0'),FP,(z,o)=>{o.position.set(z,hS+2.2,-(yB-.3));o.scale.set(.08,2.4,.08)});
+   for(const s of[-1,1])bx(gS,white,.25,2.7,3.6,cx+s*2.4,1.45,-9.8);bx(gS,white,5,.25,3.6,cx,2.9,-9.8);for(const s of[-1,1])bx(gS,green,1.5,2,.15,cx+s*1,1.1,-11.5);
+   for(let k=0;k<6;k++){bx(gS,white,5,2.6,2.6,X0+12+k*19,1.3,yB-4);bx(gS,k%2?green:red,5.2,.3,2.8,X0+12+k*19,2.75,yB-4)}bx(gS,L('#b7b2a6'),LEN+10,.06,7,cx,-.03,yB-4)}
+  /* ===== north stand on Abie Nathan (game +x): tier cantilevered at the back over the white base with blue boxes ===== */
+  {const xB=X1+10*RD,hE=1.3+10*RH,YS=[];for(let y=-6;y<=PH+6;y+=6)YS.push(y);
+   bx(gE,white,4,3.3,PH+15,X1+6.4,1.65,CY);inst(gE,me.box,blueD,YS,(z,o)=>{o.position.set(xB-.05,2.3,-(z+2));o.scale.set(.16,1,.9)});bars(gE,conc,YS.map(y=>[X1+4.4,3.3,y,xB,hE-.9,y,.5]),.5,.4);bx(gE,L('#f1c41a'),.1,.25,PH+15,xB-.06,3.2,CY);
+   bx(gE,conc,.4,1.2,PH+16,xB+.1,hE+.4,CY);bx(gE,fence,.05,2.4,PH+16,xB+.2,hE+2.2,CY);for(const s of[-1,1])bx(gE,white,4.2,3,.25,X1+2.2,1.5,CY+s*2.1);bx(gE,red,.15,2.2,3.8,X1+4.3,1.1,CY);
+   pl(gF,txt('שער 21',256,128,'#c9302c','#f4f4f0','900 46px Arial,sans-serif','רכב חרום'),3.4,1.7,X1+5,2.9,PH+8.6,PI);bx(gF,red,2.6,2.4,.3,X1+12,1.2,PH+8.4)}
+  /* ===== south stand (game −x): scoreboard on top, the country-club buildings standing straight behind it as its outer wall ===== */
+  {const xB=X0-10*RD,hW=1.3+10*RH;bx(gW,conc,.4,1.2,PH+16,xB-.1,hW+.4,CY);for(const s of[-1,1])bx(gW,white,4.2,3,.25,X0-2.2,1.5,CY+s*2.1);bx(gW,red,.15,2.2,3.8,X0-4.3,1.1,CY);
+   {const gb=new T.Group();gb.position.set(xB-1.2,0,-(CY+7));gb.rotation.y=PI/2;gF.add(gb);const B=(m,w,h,d,x,y,z)=>{const q=new T.Mesh(me.box,m);q.scale.set(w,h,d);q.position.set(x,y,z);gb.add(q)};B(L('#6f757b'),.35,9,.35,-3,4.5,0);B(L('#6f757b'),.35,9,.35,3,4.5,0);B(L('#14181d'),9,5,.6,0,11,0);if(!me.sbt){me.sbt=me.tex(512,144,()=>{});me.sbk=''}const p=new T.Mesh(new T.PlaneGeometry(8.6,2.5),new T.MeshBasicMaterial({map:me.sbt}));p.position.set(0,11,.32);gb.add(p)}
+   const xf=xB-.5;bx(gF,white,17,12,30,xf-8.5,6,3);bx(gF,L('#dcdbd4'),17.4,.4,30.4,xf-8.5,12.2,3);const WN=[];for(let y=-9;y<17;y+=3.6)for(const h of[3,6.6,10])WN.push([y,h]);inst(gF,me.box,L('#33414f'),WN,(z,o)=>{o.position.set(xf+.02,z[1],-z[0]);o.scale.set(.12,1.4,1)});
+   for(const[y,h,w]of[[-6,13.4,5],[2,13.2,6],[11,13.6,4]])bx(gF,L('#b9bcbf'),4,h-12,w,xf-6,(h+12.4)/2,y);bars(gF,L('#c9ccd0'),[[xf+.4,1,-8,xf+.4,12,-8,.35],[xf+.4,1,6,xf+.4,12.6,6,.5],[xf+.4,9,-8,xf+.4,9,6,.3]],.3);bars(gF,L('#b5573d'),[[xf+.3,1,12,xf+.3,11,12,.14]],.14);
+   bx(gF,white,13,8,26,xf-6.5,4,33);bx(gF,L('#20262c'),.14,1.5,22,xf+.03,5.6,33);bx(gF,L('#20262c'),.14,1.2,22,xf+.03,2.6,33);bx(gF,L('#dcdbd4'),13.4,.3,26.4,xf-6.5,8.1,33);
+   bx(gF,L('#e6e1d4'),11,4.6,20,xf-5.5,2.3,58);{const r=new T.Mesh(new T.ConeGeometry(.72,2.6,4),L('#b5573d'));r.position.set(xf-5.5,5.9,-58);r.rotation.y=PI/4;r.scale.set(12,1,21);gF.add(r)}for(let y=50;y<68;y+=4)bx(gF,L('#33414f'),.12,1.2,1.6,xf+.03,2.6,y);
+   /* the block hall with the white pitched roof and green doors on Yosef Navon St. */
+   const hx=-36,hy=PH+23;bx(gF,L('#cbbf9f'),40,8,22,hx,4,hy);grid(gF,1,2,(u,v)=>[hx+20.6-41.2*u,8+3.2*(1-Math.abs(2*v-1)),hy-11.6+23.2*v],L2('#eeeeea'));for(const s of[-1,1]){const v=[];v.push(hx+s*20,8,-(hy-11),hx+s*20,8,-(hy+11),hx+s*20,11.2,-hy);mesh(gF,v,null,[0,1,2],L2('#cbbf9f'))}
+   for(const k of[-12,6])bx(gF,green,5,5.4,.2,hx+k,2.7,hy+11.05);for(let x=hx-18;x<=hx+18;x+=6)bx(gF,L('#b3a685'),.5,8,.3,x,4,hy+11.1);
+   bx(gF,L('#5f7f9a'),62,.08,38,-82,.02,34);const TL=[];for(let k=0;k<4;k++)TL.push(-104+k*15);inst(gF,me.box,Bm('#e9eef2'),TL,(z,o)=>{o.position.set(z,.08,-34);o.scale.set(10,.03,22)});inst(gF,me.box,L('#5f7f9a'),TL,(z,o)=>{o.position.set(z,.1,-34);o.scale.set(9.7,.03,21.7)});bx(gF,fence,62,3.5,.05,-82,1.75,53);bx(gF,fence,62,3.5,.05,-82,1.75,15);
+   bx(gF,white,36,10,46,-74,5,-16);grid(gF,1,6,(u,v)=>[-56-36*u,10+2.2*Math.sin(v*PI),-39+46*v],L2('#e3e4e0'));bx(gF,L('#3fa3d8'),22,.1,40,-128,.04,-10);bx(gF,L('#d9d2c0'),30,.06,50,-128,-.02,-10);bx(gF,white,30,7,24,-128,3.5,48)}
+  /* corner walls with red gates */
+  for(const sx of[-1,1])for(const sy of[-1,1]){const xw=sx>0?X1:X0,yw=sy>0?PH+8:-8;bx(gF,white,8.5,2.8,.3,xw+sx*4.25,1.4,yw+sy*.2);bx(gF,red,2.6,2.4,.36,xw+sx*5.6,1.2,yw+sy*.22)}
+  /* ===== four concrete floodlight masts with the lamp cluster, platforms and antennas ===== */
+  {for(const m of[[-15,-14],[PW+15,-14],[-15,PH+14],[PW+15,PH+14]]){const gm=new T.Group();gm.position.set(m[0],0,-m[1]);gm.rotation.y=Math.atan2(cx-m[0],-CY+m[1]);gF.add(gm);const B=(mt,w,h,d,x,y,z,rx)=>{const q=new T.Mesh(me.box,mt);q.scale.set(w,h,d);q.position.set(x,y,z);if(rx)q.rotation.x=rx;gm.add(q);return q};
+    const po=new T.Mesh(new T.CylinderGeometry(.5,.85,37,12),L('#bdb9ad'));po.position.y=18.5;gm.add(po);B(white,1.9,3,1.9,0,1.5,0);B(L('#8d9399'),3.8,.25,2.6,0,36.4,.3);B(L('#8d9399'),3.2,.2,2.2,0,31.2,.2);for(const k of[-1,1]){B(L('#e3e5e7'),.35,2.2,.25,k*.9,28,.5);B(L('#e3e5e7'),.35,2.2,.25,k*.6,25,-.6)}
+    B(L('#6f757b'),.25,9.6,.25,0,41.6,.2);const LS=[];for(let c=0;c<3;c++)for(let r=0;r<7;r++)LS.push([c,r]);const im=new T.InstancedMesh(me.box,Bm('#fff7d9'),21),ib=new T.InstancedMesh(me.box,L('#4a4f55'),21);LS.forEach((z,i)=>{O.rotation.set(.16,0,0);O.position.set((z[0]-1)*1.5,37.4+z[1]*1.25,.7);O.scale.set(1.1,.85,.3);O.updateMatrix();im.setMatrixAt(i,O.matrix);O.position.z=.45;O.scale.set(1.3,1.05,.4);O.updateMatrix();ib.setMatrixAt(i,O.matrix)});im.frustumCulled=ib.frustumCulled=false;gm.add(im);gm.add(ib)}}
+  /* ===== the city around: Yosef Navon St. and Herzliya Park to the west, Abie Nathan plaza, car park and pitch to the north, training pitches and apartment towers to the east, country club, car park and mall to the south ===== */
+  {const TR=[],PM=[],CARS=[],LN=[],H=[],RF=[],COL=['#f1efe8','#e9e6dc','#f6f5f0','#dfdcd2','#e8e2d4'],FL=(x,y,w,d,c,h)=>bx(gF,L(c),w,.06,d,x,h||-.06,y),
+    park=(x0,y0,w,d,p)=>{bx(gF,asp,w,.07,d,x0+w/2,-.03,y0+d/2);for(let y=y0+3;y<y0+d-8;y+=16)for(let x=x0+2;x<x0+w-2;x+=2.7){LN.push([x,y+2.5],[x,y+8]);for(const k of[2.5,8])if(rr()<p)CARS.push([x+1.35,y+k])}},
+    pitch=(x,y,w,d)=>{bx(gF,turf,w+6,.1,d+6,x,.02,y);bx(gF,Bm('#e9f2e6'),w,.1,d,x,.06,y);bx(gF,turf,w-.7,.1,d-.7,x,.1,y);bx(gF,Bm('#e9f2e6'),.3,.1,d-.7,x,.14,y);for(const s of[-1,1]){bx(gF,fence,w+6,4,.05,x,2,y+s*(d/2+3));bx(gF,fence,.05,4,d+6,x+s*(w/2+3),2,y)}},
+    twr=(x,y,big)=>{const w=big?20+rr()*8:11+rr()*6,h=big?26+rr()*30:6+rr()*7;H.push([x,y,w,h,big?18:10+rr()*4,COL[(rr()*5)|0],0]);if(!big&&rr()<.5)RF.push([x,y,w,h,11,0])};
+   /* west */
+   const yw=Y(oT)+8;bx(gF,brick,LEN+110,.06,18,cx,-.04,yw+6);bx(gF,fence,LEN+20,1.7,.05,cx,.85,yw+1.5);for(const k of[-44,-30,26,40])bx(gF,red,4,1.3,1.2,cx+k,.65,yw+.5);
+   for(let x=X0-30;x<X1+34;x+=11){if(Math.abs(x-cx-17)<8)continue;if(rr()<.3)PM.push([x,yw+7+rr()*2,9+rr()*3]);else TR.push([x+rr()*3,yw+6+rr()*3,3.2+rr()*1.6,0,3])}for(const k of[-40,-16,24,48]){bx(gF,L('#8f8a7c'),12,.6,4.5,cx+k,.3,yw+9);bx(gF,L('#3f6f38'),11.4,.5,3.9,cx+k,.8,yw+9)}
+   bx(gF,asp,900,.07,8,cx,-.02,yw+20);bx(gF,L('#6fa04e'),900,.08,4,cx,-.01,yw+26);bx(gF,asp,900,.07,8,cx,-.02,yw+32);for(let x=-340;x<450;x+=4)LN.push([x,yw+15.8,1]);const LP=[];for(let x=-300;x<420;x+=28)LP.push([x,0,yw+26,x,9,yw+26,.2],[x-2.4,9,yw+26,x+2.4,9,yw+26,.14]);bars(gF,L('#2f5a45'),LP,.2);
+   bx(gF,L('#9aa0a6'),900,1.1,.05,cx,.55,yw+24.2);for(let x=-300;x<420;x+=9)if(rr()<.5)TR.push([x,yw+26,2.2+rr(),0,3]);
+   FL(cx,yw+170,900,264,'#6c9c4c');for(const[x,y,w,d]of[[cx,yw+90,500,3],[cx-120,yw+150,3,120],[cx+90,yw+170,3,160],[cx-20,yw+210,330,3]])bx(gF,L('#d6c9a8'),w,.07,d,x,-.01,y);{const pd=new T.Mesh(new T.CylinderGeometry(1,1,.1,28),L('#4f8fb8'));pd.position.set(cx-60,.02,-(yw+130));pd.scale.set(42,1,24);gF.add(pd)}
+   for(let i=0;i<260;i++){const x=cx-430+rr()*860,y=yw+42+rr()*250;if(Math.hypot((x-cx+60)/44,(y-yw-130)/26)<1)continue;TR.push([x,y,3+rr()*3,0,rr()<.3?2:0])}
+   bx(gF,L('#34373b'),2600,.08,18,cx,-.02,yw+330);for(let i=0;i<54;i++){const x=-800+rr()*1900,y=yw+380+rr()*260,h=24+rr()*60;H.push([x,y,16+rr()*12,h,16+rr()*8,['#a9bdd0','#c9d3dc','#8fa6bd','#e3e6e8'][(rr()*4)|0],0])}FL(cx,yw+520,2600,340,'#9a9d8c',-.1);
+   /* north */
+   bx(gF,brick,34,.06,PH+70,X1+26,-.04,CY+10);for(let i=0;i<26;i++)TR.push([X1+13+rr()*26,-28+rr()*(PH+60),3.4+rr()*1.8,0,3]);for(let k=0;k<5;k++)PM.push([X1+14+rr()*4,k*17,10+rr()*2]);for(const y of[10,52]){bx(gF,L('#8f8a7c'),5,.6,14,X1+30,.3,y);bx(gF,L('#3f6f38'),4.4,.5,13.4,X1+30,.8,y)}
+   bx(gF,asp,9,.07,560,X1+48,-.02,CY);park(X1+56,PH+2,84,92,.5);pitch(X1+92,-22,62,96);{const r=new T.Mesh(new T.CylinderGeometry(19,19,4,26),L('#e6e1d4'));r.position.set(X1+190,2,-40);gF.add(r);const c=new T.Mesh(new T.ConeGeometry(20,5,26),L('#c9553f'));c.position.set(X1+190,6.5,-40);gF.add(c)}bx(gF,L('#e6dcc6'),60,11,34,X1+200,5.5,-12);bx(gF,L('#d9cfb8'),40,7,26,X1+175,3.5,100);FL(X1+180,CY,220,330,'#7f9a56');
+   for(let i=0;i<70;i++)TR.push([X1+150+rr()*90,-120+rr()*320,3+rr()*2.5]);for(let x=X1+270;x<X1+700;x+=34)for(let y=-330;y<430;y+=34)if(rr()<.6)twr(x+rr()*8,y+rr()*8,rr()<.22);
+   /* east (behind the camera) */
+   pitch(cx-2,-62,100,62);pitch(cx-2,-134,100,62);for(let i=0;i<14;i++)TR.push([X0+8+i*9+rr()*3,-24.5-rr()*2,2.6+rr()*1.4,0,i%3?0:4]);bx(gF,asp,640,.07,9,cx,-.02,-176);
+   for(let x=-360;x<520;x+=40)for(let y=-200;y>-560;y-=42)if(rr()<.7)twr(x+rr()*10,y-rr()*10,rr()<.55);for(let i=0;i<90;i++)TR.push([-330+rr()*820,-186-rr()*360,3+rr()*2]);FL(cx,-380,1300,400,'#a6a391',-.1);
+   /* south */
+   bx(gF,L('#b7b2a6'),150,.06,150,-95,-.05,28);park(-250,-70,96,170,.55);bx(gF,L('#aeb4ba'),96,14,150,-380,7,30);grid(gF,1,6,(u,v)=>[-332-96*u,14+5*Math.sin(v*PI),-45+150*v],L2('#c9ced3'));bx(gF,asp,9,.07,700,-268+110,-.02,CY-260);
+   for(let k=0;k<22;k++)PM.push([-60-rr()*90,-48+rr()*14+(k%2?112:0),8+rr()*3]);for(let x=-520;x>-900;x-=36)for(let y=-300;y<420;y+=36)if(rr()<.6)twr(x-rr()*8,y+rr()*8,rr()<.4);for(let y=-190;y>-560;y-=40)for(let x=-150;x>-460;x-=40)if(rr()<.6)twr(x,y,rr()<.5);FL(-520,CY,760,900,'#a6a391',-.1);
+   /* instanced buildings, trees, palms, cars, lines */
+   inst(gF,me.box,hM,H,(z,o)=>{o.position.set(z[0],z[6]+z[3]/2,-z[1]);o.scale.set(z[2],z[3],z[4]);return z[5]});inst(gF,new T.ConeGeometry(.72,.3,4),L('#b5573d'),RF,(z,o)=>{o.position.set(z[0],z[5]+z[3]+1.4,-z[1]);o.rotation.y=PI/4;o.scale.set(z[2],8,z[4])});
+   inst(gF,new T.SphereGeometry(1,6,5),L('#ffffff'),TR,(z,o)=>{const t=z[4]||0;o.position.set(z[0],(z[3]||0)+z[2]+(t===3?2.6:1.2),-z[1]);o.scale.set(z[2]*(t===3?1.5:1),z[2]*(t===2?1.5:t===3?.8:1.2),z[2]*(t===3?1.5:1));return shade(t===4?'#c8473a':t===3?'#7f8f45':t===2?'#2c5a30':'#3f6f38',.7+rr()*.4)});inst(gF,me.box,L('#5f4a36'),TR,(z,o)=>{const t=z[4]===3;o.position.set(z[0],(z[3]||0)+(t?2:1),-z[1]);o.scale.set(.4,t?4:2.2,.4)});
+   inst(gF,me.box,L('#7a6247'),PM,(z,o)=>{o.position.set(z[0],z[2]/2,-z[1]);o.scale.set(.55,z[2],.55)});inst(gF,new T.SphereGeometry(1,8,5),L('#4c7d36'),PM,(z,o)=>{o.position.set(z[0],z[2]+.3,-z[1]);o.scale.set(3.2,1.1,3.2)});inst(gF,new T.ConeGeometry(1,1,7),L('#5c8a3e'),PM,(z,o)=>{o.position.set(z[0],z[2]+1.1,-z[1]);o.scale.set(1.8,2,1.8)});
+   inst(gF,me.box,L('#ffffff'),CARS,(z,o)=>{o.position.set(z[0],.62,-z[1]);o.scale.set(1.8,1.1,4.2);return['#e9eaec','#c9cdd2','#2c2f35','#f4f4f2','#3b5f96','#8a8f96','#a33a34'][(rr()*7)|0]});inst(gF,me.box,L('#20242a'),CARS,(z,o)=>{o.position.set(z[0],1.25,-z[1]);o.scale.set(1.6,.5,2.2)});
+   inst(gF,me.box,Bm('#e9e9e4'),LN,(z,o)=>{o.position.set(z[0],.03,-z[1]);if(z[2]===1){o.scale.set(2,.1,.3);return((z[0]/4)|0)%2?'#c8342f':'#f1f1ef'}o.scale.set(.12,.03,5)})}},
+ hrzSeat(k,x,i,len,rows){const ax=Math.abs(x),h=((Math.floor((x+300)/1.05)*73856093)^(i*19349663))>>>0,r=(h%1000)/1000,BL=r<.2?'#8fb6e0':r>.85?'#6a98cc':'#7aa7d8',BE=r<.2?'#e6dccf':'#f1e9de',
+   G=['11111','00001','00001','10001','10001','10001','10001'],R=['11111','00001','00001','00001','00001','00001','00001'],Z=['10001','10001','01010','00100','00010','00001','11111'],LM=['10000','10000','11111','00001','00001','00010','00100'],YD=['01110','00010','00010','00000','00000','00000','00000'],W=[G,YD,LM,Z,R,G],bit=(c,rw)=>{if(c<0||c>=35||rw<0||rw>6||c%6===5)return 0;return W[(c/6)|0][rw][c%6]==='1'};
+  if(k===3){if(i===10||i===11)return null;if((ax>19.6&&ax<21)||(ax>40&&ax<41.4))return null;if(i>=19&&ax<15.6)return null;if(i<10){if(ax<19.6)return bit(Math.floor((18.4-x)/1.05),7-i)?(r<.2?'#3877cc':'#3f86dc'):BE;return BL}if(i>=16&&ax<15.6)return'#f1efe9';return BL}
+  if(k===1){if(i<4&&ax<3)return null;const u=((x+len/2)%20.5);if(u<1.3&&ax>4)return null;return bit(Math.floor((36.75-x)/2.1),9-i)?BE:BL}
+  if(i<5&&ax<2.6)return null;if(Math.abs(ax-14)<.7)return null;return BL},
  tex(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);return t},
  faceTex(sk,lk){const T=THREE;const key=sk+'|'+(lk.hc||'')+'|'+(lk.hair||0)+'|'+(lk.beard||0),C0=this.fcT||(this.fcT={});if(C0[key])return C0[key];let h=0;for(let i=0;i<key.length;i++)h=(h*31+key.charCodeAt(i))>>>0;const r=n=>((h>>>n)&255)/255,S=new T.Color(sk),dk=f=>'#'+S.clone().multiplyScalar(f).getHexString(),lt=f=>'#'+S.clone().lerp(new T.Color('#ffffff'),f).getHexString(),hc=lk.hc||'#2b1d14',lumS=S.r*.3+S.g*.59+S.b*.11,iris=lumS<.45?'#2a1a10':['#3a2414','#4a3420','#5a4a2a','#3d5a6a','#4f6b45'][Math.floor(r(3)*5)%5],
    t=this.tex(160,160,(x)=>{const W=160,ex=[.5-.19,.5+.19],ey=.425*W,ew=(.075+r(5)*.012)*W,eh=(.026+r(9)*.008)*W;x.clearRect(0,0,W,W);
@@ -2598,5 +2710,5 @@ try{if(window.USERIG)R3.rigLoad()}catch(e){}window.__t={get G(){return G},step,s
 OPT.tn=Object.assign({},TN0,OPT.tn||{});applyBtn();fit();load();go('menu');
 if('serviceWorker' in navigator&&/onrender\.com$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
-<div id="verTag" style="position:fixed;left:6px;bottom:4px;z-index:99;font:700 11px Arial,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:6px;pointer-events:none">גרסה 82 · נס ציונה</div></body>
+<div id="verTag" style="position:fixed;left:6px;bottom:4px;z-index:99;font:700 11px Arial,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:6px;pointer-events:none">גרסה 83 · הרצליה</div></body>
 </html>
